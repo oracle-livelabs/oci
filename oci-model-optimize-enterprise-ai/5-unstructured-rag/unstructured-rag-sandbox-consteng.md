@@ -2,7 +2,7 @@
 
 ## Introduction
 
-In this lab, you create the unstructured retrieval source for the Seer Construction Intelligence assistant. Your environment already includes an Object Storage bucket with an Austin structural engineering specification in PDF format. You will create an OCI Enterprise AI project, create an unstructured vector store, and sync the specification into the vector store. The app will query the vector store through the OCI Enterprise AI Responses API and its built-in `file_search` tool.
+In this lab, you create the unstructured retrieval source for the Seer Construction Intelligence assistant. Your environment already includes an Object Storage bucket with an Austin structural engineering specification in PDF format. You will create an OCI Enterprise AI project and unstructured vector store, then use a generated Cloud Shell helper to load the specification through the OCI Files and Vector Store Files APIs. The app will query the vector store through the OCI Enterprise AI Responses API and its built-in `file_search` tool. No data sync connector or data sync job is required.
 
 Estimated Time: 15 minutes
 
@@ -16,7 +16,7 @@ In this lab, you will:
 - Create the OCI Enterprise AI project
 - Confirm the existing construction evidence bucket and structural engineering specification
 - Create an unstructured vector store
-- Create and run a data sync connector
+- Load the seeded PDF using the generated helper and verify indexed retrieval
 - Record the project OCID and Vector store ID for the sample app
 
 ## Task 1: Review the sandbox resource list
@@ -43,15 +43,15 @@ In this lab, you will:
     | Unstructured Vector store ID | Vector store created in this lab | `OCI_GENAI_VECTOR_STORE_IDS` | `.env` |
     | Structured semantic store OCID | Semantic Store lab | `OCI_GENAI_SEMANTIC_STORE_OCID` | `.env` |
     | Configured sample app PAR | Sandbox resource list |  | Build path download |
-    | Launch helper PAR | Sandbox resource list |  | Launch path download |
+    | Launch helper PAR | Sandbox resource list |  | Shared ingestion and Launch helper download |
     | OCI config file path | Build path | `OCI_CONFIG_FILE` | `.env` |
     | OCI config profile | Build path | `OCI_CONFIG_PROFILE` | `.env` |
 
     Copy the following worksheet into your text file. Fill in the values available in the Sandbox Resource List. Add the project and vector-store identifiers after creating those resources. The same workshop region fills all three region entries.
 
-    **Match labels, not variable names:** **Workshop compartment OCID** (or **Compartment OCID**) supplies `OCI_GENAI_GUARDRAILS_COMPARTMENT_OCID`; **Workshop region** (or **Region**) supplies all three region variables (use the identifier such as `us-ashburn-1`, not the display name); and **AI Lakehouse Autonomous Database OCID** (or **ADB OCID**) supplies `OCI_ADB_DATABASE_OCID`. **Database Tools Enrichment connection OCID** and **Database Tools Query connection OCID** may be shortened to **DB Tools Enrichment Connection OCID** and **DB Tools Query Connection OCID**. They go into the two connection fields in Lab 2, not the worksheet's application-secret field. **Configured sample app PAR** (or **Sample App PAR**) is `CONFIGURED_SAMPLE_APP_PAR` for Build; **Launch helper PAR** is `LAUNCH_HELPER_PAR` for Launch. These application variable names will not appear verbatim in the resource list.
+    **Match labels, not variable names:** **Workshop compartment OCID** (or **Compartment OCID**) supplies `OCI_GENAI_GUARDRAILS_COMPARTMENT_OCID`; **Workshop region** (or **Region**) supplies all three region variables (use the identifier such as `us-ashburn-1`, not the display name); and **AI Lakehouse Autonomous Database OCID** (or **ADB OCID**) supplies `OCI_ADB_DATABASE_OCID`. **Database Tools Enrichment connection OCID** and **Database Tools Query connection OCID** may be shortened to **DB Tools Enrichment Connection OCID** and **DB Tools Query Connection OCID**. They go into the two connection fields in Lab 2, not the worksheet's application-secret field. **Configured sample app PAR** (or **Sample App PAR**) is `CONFIGURED_SAMPLE_APP_PAR` for Build; **Launch helper PAR** is `LAUNCH_HELPER_PAR` for shared ingestion and Launch. These application variable names will not appear verbatim in the resource list.
 
-    **Launch path:** The helper already contains the pre-provisioned values. Keep this worksheet as a reference; you only need to enter the project OCID, unstructured vector store ID, and semantic store OCID when launching. OCI config file and profile entries apply only to Build.
+    **Both paths:** Use the generated workshop helper in Cloud Shell for ingestion in this lab. It already contains the pre-provisioned values. Enter the project and unstructured vector store IDs once; the helper retains them for the recommended Lab 3A Launch path, which asks for the semantic store OCID created in Lab 2. Optional Lab 3B Build uses the same identifiers in its local `.env`. OCI config file and profile entries apply only to Build.
 
     > **Important:** The resource list may show only the **Admin Password Secret OCID**. This is not the application schema secret. The configured sample app and Launch helper already contain the secret for the `CONSTRUCTION_ENGINEERING` database user. Preserve that generated value; do not replace it with the ADMIN secret or copy the secret password into your worksheet.
 
@@ -126,7 +126,7 @@ Each project supports separate lifecycle and compliance boundaries. Reference th
 
 ## Task 3: Confirm the construction evidence bucket
 
-The sandbox already includes the Object Storage bucket that stores the source document for unstructured retrieval. The data sync connector will read this bucket and ingest the PDF into the vector store.
+The sandbox already includes the Object Storage bucket that stores the source document for unstructured retrieval. The helper reads the exact seeded PDF from this bucket; you do not need to download the PDF to your computer or upload it manually to Cloud Shell.
 
 1. In the Console navigation menu, go to **Storage**, then **Buckets**.
 
@@ -166,9 +166,9 @@ The unstructured vector store scans files, splits them into chunks, embeds the c
 
 5. Click **Create**.
 
-6. Wait for the vector store to appear in the list, then open it. An empty vector store can remain **In progress** until its first ingestion finishes. Continue with connector creation in Task 5; do not wait for an empty store to become **Completed**. The final readiness check follows the data sync.
+6. Wait for the vector store to appear in the list, then open it. An empty vector store can remain **In progress** until its first ingestion finishes. Continue with the ingestion helper in Task 5; the final readiness check follows file ingestion.
 
-    If connector creation returns **Vector store is not in a valid state**, the newly created store may still be provisioning. Cancel the connector form, refresh the vector stores list after a short wait, and reopen the store once provisioning completes. Check that no connector was created before retrying. Do not delete and recreate the vector store for this transient error. **Completed** with zero files is not ingestion readiness; the nonzero processed-file check still follows the sync.
+    If the helper reports that the store is not yet usable, allow provisioning to finish and rerun the same helper command. Do not delete and recreate the store for a transient readiness error. **Completed** with zero files is not ingestion readiness; the PDF and retrieval checks still follow.
 
 7. Open the vector store details page.
 
@@ -176,62 +176,61 @@ The unstructured vector store scans files, splits them into chunks, embeds the c
 
 8. Copy the **Vector store ID** and record it as `Unstructured vector store ID` (`OCI_GENAI_VECTOR_STORE_IDS`). It starts with `vs_`; the remainder depends on your assigned region. Do not copy a connector, data-sync, or semantic-store OCID.
 
-## Task 5: Create the data sync connector
+## Task 5: Ingest the PDF with the workshop helper
 
-The data sync connector facilitates the processing pipeline where files are read from the storage bucket and processed into the vector store. Starting a Data Sync Job in the connector starts the ingestion process.
+The helper retrieves the supplied PDF from Object Storage using your workshop-user session. It uploads the document to the OCI Files API, attaches the resulting file to your vector store, and waits while OCI parses, chunks, and embeds it. This direct path does not create a connector or require a separate sync job.
 
-1. In the vector store, select the **Data sync connectors** tab.
+1. Open **Developer tools** (the terminal icon near the top right of the OCI Console), then select **Cloud Shell**, not **Code Editor**. Wait for the terminal prompt. Use Cloud Shell for this shared step whether you plan to choose Launch or optional Build later.
 
-2. Click **Create data sync connector**.
+    ![Open Cloud Shell from Developer tools](../7-sample-application/images/open-cloud-shell-menu-consteng.jpg)
 
-    ![Create a connector for the construction evidence vector store](images/create-data-sync-connector-consteng.png)
+    Cloud Shell can run in the tenancy home region while your workshop uses a different region. The helper targets your reservation's region explicitly. It reuses your signed-in user session; do not enter an API key, password, or auth token.
 
-3. Data sync connector configuration:
+2. Copy **Launch helper PAR** (also shown as **Launch Helper PAR**) from LiveLabs Environment Details. Despite its existing label, this generated helper now supports both ingestion and Launch. Replace the placeholder with your current reservation's complete URL:
 
-    ```text
-    Name: construction-evidence
-    Compartment: Select the reservation-specific child compartment from your sandbox resource list.
-    Bucket: The bucket name is `seer-construction-evidence-...`.
-    Turn Select all in bucket on.
+    ```bash
+    <copy>
+    curl -fL '<launch-helper-par>' -o app-helper.sh
+    chmod 700 app-helper.sh
+    </copy>
     ```
 
-    ![Select all files in the construction evidence bucket, including the Austin structural engineering specification](images/select-construction-evidence-consteng.png)
+    Use the helper PAR, not **Sample App PAR**, which downloads the full Python source for optional Lab 3B Build. The evidence bucket, namespace, PDF filename/checksum, region, and compartment are already configured. Do not share the PAR outside your reservation.
 
-    The same bucket can also contain the generated sample-app ZIP and Launch helper shell script. Those are delivery artifacts, not construction evidence. With **Select all in bucket** enabled, they may appear as unsupported/skipped files; the required ingestion result is the PDF completing successfully, not every object being treated as a document.
+3. Start ingestion:
 
-4. Click **Create**.
+    ```bash
+    <copy>
+    ./app-helper.sh --ingest
+    </copy>
+    ```
 
-5. Confirm that the data sync connector appears in the list in an **Active** state.
+4. Enter the **project OCID** from Task 2 and the **unstructured vector store ID** (`vs_...`) from Task 4 when prompted. The project must be **Active** in your assigned region and compartment. The semantic store does not exist yet and is not needed for ingestion.
 
-    ![Active construction-evidence connector](images/data-sync-created-consteng.png)
+5. Wait for the helper to report **PDF ingestion: completed** and confirm that the PDF is searchable for `AUS-BANK-01`. It prints the two application assignments below with your actual values. Keep them for the worksheet and optional Build configuration:
 
-6. Open the data sync connector details page.
+    ```text
+    OCI_GENAI_PROJECT_OCID=<your-project-ocid>
+    OCI_GENAI_VECTOR_STORE_IDS=<your-vector-store-id>
+    ```
 
-    ![Construction connector and reservation-specific evidence bucket](images/data-sync-connector-details-consteng.png)
+    The helper saves identifiers and ingestion progress in a reservation-specific file in your Cloud Shell home directory, not credentials. Keep the shell/helper for Lab 3A. Repeating the same `--ingest` command resumes recorded work without uploading another copy after a successful upload. If an upload's outcome is uncertain, the helper stops and asks for facilitator assistance rather than blindly retrying a write.
 
-7. Open the **Data sync** tab.
-
-    ![Construction evidence data sync tab](images/data-sync-details-consteng.png)
-
-8. Under the **Data Sync Jobs** list, click **Perform Data Sync**.
-
-9. Name the data sync job: `construction-evidence`
-
-    ![Name the data sync job construction-evidence](images/create-perform-data-sync-consteng.png)
-
-10. Click **Perform**.
-
-11. Wait until the data sync job reaches a **Succeeded** state.
-
-    ![Successful construction-evidence data sync job](images/perform-data-sync-created-consteng.png)
-
-12. Return to the vector store details page.
-
-13. Confirm that `austin_structural_engineering_specification.pdf` is completed in the store's file list and the completed file count is at least `1`. Do not continue until the data sync job is **Succeeded**, the vector store is **Completed**, and the PDF has been processed. A **Completed** store badge with zero completed files is not readiness. If the job remains queued/running or reports a failure, record its status and work request/error details for the facilitator; do not repeatedly recreate stores or launch duplicate sync jobs.
+6. Return to your vector store in the Console. In **Files**, confirm that `austin_structural_engineering_specification.pdf` completed. The store must be **Completed**, its completed-file count must be at least `1`, and the helper must have verified matching search passages. No **Succeeded** sync-job badge is needed for this direct-ingestion path.
 
     ![Completed construction vector store with one processed PDF](images/processed-file-count-consteng.png)
 
-At this point, we have populated our vector store with the PDF stored in the Object Storage bucket. The Data Sync Job read the file, broke it into chunks, embedded each chunk for search, and stored the results in the vector store. The service manages this process so your code does not have to.
+7. To check the last ingestion status without uploading anything, run:
+
+    ```bash
+    <copy>
+    ./app-helper.sh --status
+    </copy>
+    ```
+
+    If processing or search indexing is still pending, rerun `--ingest` after a short wait to resume verification. If the helper reports an authorization failure, checksum mismatch, uncertain write, or failed file, keep the printed request/file IDs and ask the facilitator. Do not recreate stores, add IAM policies, or run duplicate uploads to work around an error.
+
+The vector store now contains the seeded PDF, processed by OCI for file search. The helper transfers and verifies the document; OCI performs parsing, chunking, and embedding. Object Storage remains the governed source. Data sync connectors are an alternative for ongoing source synchronization, but this workshop uses direct ingestion of its fixed PDF.
 
 You may now **proceed to the next lab**.
 
@@ -240,6 +239,8 @@ You may now **proceed to the next lab**.
 - [Managing Object Storage buckets](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingbuckets.htm)
 - [Uploading objects to Object Storage](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/managingobjects.htm)
 - [OCI Generative AI QuickStart for vector stores and file search](https://docs.oracle.com/en-us/iaas/Content/generative-ai/get-started-agents.htm)
+- [OCI Files API](https://docs.oracle.com/en-us/iaas/Content/generative-ai/files.htm)
+- [OCI Vector Store Files API](https://docs.oracle.com/en-us/iaas/Content/generative-ai/vector-store-files.htm)
 
 ## Acknowledgements
 

@@ -76,7 +76,7 @@ The list should now include both `seer-construction-evidence` from Lab 1 and `se
 
 ![Construction Engineering vector stores after completing Labs 1 and 2](../5-unstructured-rag/images/vector-stores-review-consteng.jpg)
 
-Choose **Lab 3A: Build the Sample Application** to run and modify Python locally, or **Lab 3B: Launch the Sample Application** to deploy the pre-built container. Complete only one path, then continue to Lab 4.
+For instructor-led events, continue to **Lab 3A: Launch the Sample Application**, the recommended streamlined path, then proceed to Lab 4. **Lab 3B: Build the Sample Application** is optional and recommended after the event for code-level exploration. Download the full source from **Sample App PAR** in your LiveLabs Environment Details before the reservation expires. Self-paced developers can choose Build instead of Launch; completing both paths is not required.
 
 ## Learn More
 
