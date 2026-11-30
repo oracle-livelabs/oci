@@ -18,7 +18,7 @@ Estimated Time: 15 minutes
 - A running application from Lab 3A or Lab 3B
 - Access to both configured models in the workshop region
 
-Follow only the subsection for your chosen application path in Task 2. **Launch (Lab 3B)** uses the running application's configuration panel and requires no Python file edits or completion of Lab 3A. **Build (Lab 3A)** uses your downloaded local sample-app folder and code editor.
+Follow only the subsection for your chosen application path in Task 2. For instructor-led events, use **Launch (Lab 3A)**: the running application's configuration panel requires no Python file edits or completion of optional Lab 3B. **Build (Lab 3B)** uses your downloaded local sample-app folder and code editor for optional post-event or self-paced exploration.
 
 ## Task 1: Record the baseline
 
@@ -36,7 +36,7 @@ If you are using an older app without the metrics strip, use a stopwatch from su
 
 2. Start a fresh conversation with **Reset conversation**. Select **Supplier recommendation**, submit the prompt, and record the selected model, app response time, input/output tokens, and Responses API call count from the metrics strip. Keep this answer for comparison in Task 3.
 
-3. Download the [synthetic structural-steel delivery image][synthetic-steel-image], or reuse the PNG from Lab 3A Task 9. Start a fresh conversation (**Reset conversation**), use the paperclip in the prompt composer to attach the downloaded image, and submit the following prompt. Record the same metrics as for the text request. Both baseline requests should select the primary model.
+3. Download the [synthetic structural-steel delivery image][synthetic-steel-image]. Build participants can reuse the PNG from optional Lab 3B Task 9; Launch participants do not need to complete that lab. Start a fresh conversation (**Reset conversation**), use the paperclip in the prompt composer to attach the downloaded image, and submit the following prompt. Record the same metrics as for the text request. Both baseline requests should select the primary model.
 
     ![Synthetic steel delivery for Austin Regional Bank project AUS-BANK-01](images/austin-steel-delivery-synthetic-consteng.png)
 
@@ -54,9 +54,19 @@ If you are using an older app without the metrics strip, use a stopwatch from su
 
 ## Task 2: Enable model routing
 
-### Build path: implement the routing decision
+### Launch path (Lab 3A): enable the packaged routing policy
 
-1. In the terminal running your Build application, press Ctrl+C. In your code editor, use **File > Open Folder** to open the extracted sample-app folder from Lab 3A (the folder containing `app.py`, `llm.py`, and `.env`). Open `llm.py` from the editor's file list. Do not edit the ZIP archive or a file in Cloud Shell; these are your local Build files.
+1. Open **Runtime configuration** from the right side of the application.
+
+2. Enable **Model routing**. The runtime bar immediately shows **Routing** enabled.
+
+    ![Model routing enabled in runtime configuration](images/seer-gradio-routing-consteng.png)
+
+3. Close the configuration panel. The same running application and conversation remain available; no restart or replacement Container Instance is required. Continue to Task 3; skip the optional Build subsection below.
+
+### Build path (optional Lab 3B): implement the routing decision
+
+1. In the terminal running your Build application, press Ctrl+C. In your code editor, use **File > Open Folder** to open the extracted sample-app folder from Lab 3B (the folder containing `app.py`, `llm.py`, and `.env`). Open `llm.py` from the editor's file list. Do not edit the ZIP archive or a file in Cloud Shell; these are your local Build files.
 
 2. Find `response_model`. The starter always returns the primary model. Add the following decision immediately below the function definition, indented four spaces so it is inside the function. Keep the existing image-capability check and `return model` below it:
 
@@ -78,16 +88,6 @@ If you are using an older app without the metrics strip, use a stopwatch from su
     ```
 
 4. Save both files and restart the application with `python app.py`.
-
-### Launch path: enable the packaged routing policy
-
-1. Open **Runtime configuration** from the right side of the application.
-
-2. Enable **Model routing**. The runtime bar immediately shows **Routing** enabled.
-
-    ![Model routing enabled in runtime configuration](images/seer-gradio-routing-consteng.png)
-
-3. Close the configuration panel. The same running application and conversation remain available; no restart or replacement Container Instance is required.
 
 ## Task 3: Test the routing policy
 
@@ -148,7 +148,7 @@ If you are using an older app without the metrics strip, use a stopwatch from su
 
 1. Choose another text-capable model available in the workshop region.
 
-2. For **Build**, keep the Lab 4 routing code and `OCI_GENAI_MODEL_ROUTING_ENABLED=true`, set `OCI_GENAI_CHEAPER_MODEL` in `.env`, and restart the local app. For **Launch**, copy the downloaded helper to a separate experiment file, change only `CHEAPER_MODEL` to the candidate model ID, and run that copy with the same three lab-created identifiers. This creates an additional paid instance (1 OCPU and 4 GB); confirm capacity and facilitator approval before doing so. Record its Container Instance OCID and application URL. In the experiment app, explicitly enable **Model routing**: each newly launched instance starts with routing disabled.
+2. For **Build**, keep the Lab 4 routing code and `OCI_GENAI_MODEL_ROUTING_ENABLED=true`, set `OCI_GENAI_CHEAPER_MODEL` in `.env`, and restart the local app. For **Launch**, copy the downloaded helper to a separate experiment file, change only `CHEAPER_MODEL` to the candidate model ID, and run that copy with `--launch`. It reuses the saved lab-created identifiers, but the changed model is a distinct launch configuration and creates an additional paid instance (1 OCPU and 4 GB). Confirm capacity and facilitator approval before doing so. Record its Container Instance OCID and application URL; the original helper still identifies the main instance. In the experiment app, explicitly enable **Model routing**: each newly launched instance starts with routing disabled.
 
 3. Run the same governed-data prompt in fresh conversations across the candidates and record selected model, app response time, reported tokens, API call count, and the answer checks from Task 3. Discuss price only with the qualifications in Task 3; token counts alone do not establish relative cost. Keep image input on the original image-capable primary model.
 

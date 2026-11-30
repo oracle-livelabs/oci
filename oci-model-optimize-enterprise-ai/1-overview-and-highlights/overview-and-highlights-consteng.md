@@ -12,7 +12,9 @@ You will use a hybrid inference pattern:
 - Route text-only questions to a lower-cost model while retaining a stronger model for image input.
 - Enable OCI ApplyGuardrails in Lab 5 to screen subsequent text prompts before model inference.
 
-After creating both retrieval sources, choose one application path. **Build** runs the Python app locally for code-level exploration. **Launch** deploys a pre-built image to OCI Container Instances with resource-principal authentication. Both paths continue to the same optimization, guardrails, and Knowledge Check labs.
+After creating both retrieval sources, choose your application path. **Lab 3A: Launch** deploys the pre-built app to OCI Container Instances with resource-principal authentication. **For instructor-led events, we highly recommend Launch for a streamlined experience**, then continue directly to Labs 4 through 6. No local Python installation or code editing is required for that path.
+
+**Lab 3B: Build** is an optional, code-focused lab recommended after the live event. Your LiveLabs **Environment Details** include **Sample App PAR** (also called **Configured sample app PAR**), a link to the full sample application source ZIP and its generated configuration. Download it before your reservation expires so you can inspect and experiment with the source afterward. Running it against OCI still requires an active environment and valid credentials; retaining the source does not extend your reservation. Self-paced developers can choose Build instead of Launch and then follow the Build sections in Labs 4 and 5.
 
 Estimated Time: 1 hour 15 minutes for Launch, or 1 hour 30 minutes for Build. Provisioning and ingestion waits, local software installation, and the optional additional-model experiment can add time.
 
@@ -29,7 +31,7 @@ Estimated Time: 1 hour 15 minutes for Launch, or 1 hour 30 minutes for Build. Pr
 - General familiarity with the OCI Console
 - A ready LiveLabs reservation; use its assigned region and reservation-specific child compartment throughout
 - For the Build path, Python 3.10 or later and basic terminal skills
-- For the Launch path, basic OCI Cloud Shell skills
+- Basic OCI Cloud Shell skills for the shared Lab 1 ingestion step and the Launch path
 
 ## Solution Architecture
 
@@ -37,7 +39,7 @@ The application combines two retrieval paths behind the OCI Enterprise AI Respon
 
 The Launch path packages only application code in OCIR. Tenant-specific OCIDs are supplied as Container Instances environment variables, and the container resource principal receives access through IAM policy. The Build path receives a Terraform-generated `.env` with foundation values already populated and asks the learner to add only the three resources created during the labs.
 
-Follow **Lab 1: Unstructured RAG**, then **Lab 2: Semantic Store**. Choose **Lab 3A: Build** or **Lab 3B: Launch**, not both. Continue with **Lab 4: Model Optimization**, **Lab 5: Security Guardrails**, and **Lab 6: Knowledge Check**. The optional model experiment in Lab 4 is not required for the Knowledge Check.
+Follow **Lab 1: Unstructured RAG**, where the generated workshop helper loads the supplied PDF directly into your unstructured vector store, then **Lab 2: Semantic Store**. For an instructor-led event, complete **Lab 3A: Launch**, skip optional **Lab 3B: Build**, and continue with **Lab 4: Model Optimization**, **Lab 5: Security Guardrails**, and **Lab 6: Knowledge Check**. Both application paths cover the same OCI capabilities. Neither Build nor the optional model experiment in Lab 4 is required for the event's Knowledge Check.
 
 ## Learn More
 
