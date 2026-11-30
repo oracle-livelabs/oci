@@ -190,8 +190,8 @@ The helper retrieves the supplied PDF from Object Storage using your workshop-us
 
     ```bash
     <copy>
-    curl -fL '<launch-helper-par>' -o launch-container-instance.sh
-    chmod 700 launch-container-instance.sh
+    curl -fL '<launch-helper-par>' -o app-helper.sh
+    chmod 700 app-helper.sh
     </copy>
     ```
 
@@ -201,7 +201,7 @@ The helper retrieves the supplied PDF from Object Storage using your workshop-us
 
     ```bash
     <copy>
-    ./launch-container-instance.sh --ingest
+    ./app-helper.sh --ingest
     </copy>
     ```
 
@@ -224,7 +224,7 @@ The helper retrieves the supplied PDF from Object Storage using your workshop-us
 
     ```bash
     <copy>
-    ./launch-container-instance.sh --status
+    ./app-helper.sh --status
     </copy>
     ```
 

@@ -48,12 +48,12 @@ For this workshop, you use OCI Container Instances because it provides a simple,
 
     Cloud Shell may display the tenancy home region as its **session region**. That is where the shell runs, not necessarily where your workshop resources run. Preserve the helper's workshop `REGION` value; its OCI commands target that region. If Cloud Shell itself reports an authorization error, contact the workshop facilitator rather than changing IAM policies.
 
-2. Reuse `launch-container-instance.sh` downloaded in Lab 1. If the file is missing, copy **Launch helper PAR** (also shown as **Launch Helper PAR**) from your current reservation's Sandbox Resource List and download it again with the commands below. Skip this download when the file already exists. This is the shell-script download, not **Sample App PAR**, which contains the full source for optional Build. PARs expire; do not share them publicly.
+2. Reuse `app-helper.sh` downloaded in Lab 1. If the file is missing, copy **Launch helper PAR** (also shown as **Launch Helper PAR**) from your current reservation's Sandbox Resource List and download it again with the commands below. Skip this download when the file already exists. This is the shell-script download, not **Sample App PAR**, which contains the full source for optional Build. PARs expire; do not share them publicly.
 
     ```bash
     <copy>
-    curl -fL '<launch-helper-par>' -o launch-container-instance.sh
-    chmod 700 launch-container-instance.sh
+    curl -fL '<launch-helper-par>' -o app-helper.sh
+    chmod 700 app-helper.sh
     </copy>
     ```
 
@@ -61,8 +61,8 @@ For this workshop, you use OCI Container Instances because it provides a simple,
 
     ```bash
     <copy>
-    ./launch-container-instance.sh --help
-    ./launch-container-instance.sh --status
+    ./app-helper.sh --help
+    ./app-helper.sh --status
     </copy>
     ```
 
@@ -76,7 +76,7 @@ For this workshop, you use OCI Container Instances because it provides a simple,
 
     ```bash
     <copy>
-    ./launch-container-instance.sh --launch
+    ./app-helper.sh --launch
     </copy>
     ```
 
