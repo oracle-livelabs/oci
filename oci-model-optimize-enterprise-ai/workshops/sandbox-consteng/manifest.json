@@ -19,12 +19,12 @@
             "filename": "../../6-semantic-store/semantic-store-sandbox-consteng.md"
         },
         {
-            "title": "Lab 3A: Build the Sample Application",
-            "filename": "../../7-sample-application/sample-application-sandbox-consteng.md"
+            "title": "Lab 3A: Launch the Sample Application",
+            "filename": "../../7-sample-application/sample-application-launch-sandbox-consteng.md"
         },
         {
-            "title": "Lab 3B: Launch the Sample Application",
-            "filename": "../../7-sample-application/sample-application-launch-sandbox-consteng.md"
+            "title": "Lab 3B: Build the Sample Application (Optional)",
+            "filename": "../../7-sample-application/sample-application-sandbox-consteng.md"
         },
         {
             "title": "Lab 4: Model Optimization",

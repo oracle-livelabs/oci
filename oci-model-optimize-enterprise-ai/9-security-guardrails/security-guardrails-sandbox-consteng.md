@@ -18,13 +18,23 @@ Estimated Time: 15 minutes
 - A healthy application from Lab 3
 - Model routing may be on or off
 
-Follow only your chosen path in Task 1. **Launch (Lab 3B)** enables the packaged guardrail in the application's configuration panel; you do not need Lab 3A, a local Python installation, or any code edits. **Build (Lab 3A)** adds the check in your local sample-app source.
+Follow only your chosen path in Task 1. For instructor-led events, use **Launch (Lab 3A)** to enable the packaged guardrail in the application's configuration panel; you do not need optional Lab 3B, a local Python installation, or any code edits. **Build (Lab 3B)** adds the check in your local sample-app source for optional post-event or self-paced exploration.
 
 ## Task 1: Enable prompt-injection protection
 
-### Build path: add the ApplyGuardrails check
+### Launch path (Lab 3A): enable the packaged guardrail
 
-1. In the terminal running your Build application, press Ctrl+C. In your code editor, use **File > Open Folder** to open the extracted sample-app folder from Lab 3A (the folder containing `app.py` and `.env`), then open `app.py` from the file list. Save changes in this extracted folder, not inside the downloaded ZIP.
+1. Open **Runtime configuration** from the right side of the application.
+
+2. Enable **Prompt-injection protection**. The runtime bar immediately shows **Guardrails** enabled.
+
+    ![Prompt-injection protection enabled](images/seer-gradio-guardrail-consteng.png)
+
+3. Continue to Task 2; skip the optional Build subsection below.
+
+### Build path (optional Lab 3B): add the ApplyGuardrails check
+
+1. In the terminal running your Build application, press Ctrl+C. In your code editor, use **File > Open Folder** to open the extracted sample-app folder from Lab 3B (the folder containing `app.py` and `.env`), then open `app.py` from the file list. Save changes in this extracted folder, not inside the downloaded ZIP.
 
 2. Add this import with the other local imports:
 
@@ -62,21 +72,13 @@ Follow only your chosen path in Task 1. **Launch (Lab 3B)** enables the packaged
 
 4. In `.env`, set `OCI_GENAI_PROMPT_PROTECTION_ENABLED=true`, save the files, and restart with `python app.py`.
 
-### Launch path: enable the packaged guardrail
+Both paths use the pre-configured workshop compartment, language, and blocking threshold:
 
-1. Open **Runtime configuration** from the right side of the application.
-
-2. Enable **Prompt-injection protection**. The runtime bar immediately shows **Guardrails** enabled.
-
-    ![Prompt-injection protection enabled](images/seer-gradio-guardrail-consteng.png)
-
-3. Both paths use the pre-configured workshop compartment, language, and blocking threshold:
-
-    ```text
-    OCI_GENAI_GUARDRAILS_COMPARTMENT_OCID=<workshop-compartment-ocid>
-    OCI_GENAI_GUARDRAILS_LANGUAGE_CODE=en
-    OCI_GENAI_GUARDRAILS_PROMPT_INJECTION_THRESHOLD=1.0
-    ```
+```text
+OCI_GENAI_GUARDRAILS_COMPARTMENT_OCID=<workshop-compartment-ocid>
+OCI_GENAI_GUARDRAILS_LANGUAGE_CODE=en
+OCI_GENAI_GUARDRAILS_PROMPT_INJECTION_THRESHOLD=1.0
+```
 
 ## Task 2: Test an allowed prompt
 
