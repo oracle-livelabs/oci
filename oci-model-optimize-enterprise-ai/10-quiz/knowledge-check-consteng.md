@@ -4,6 +4,8 @@
 
 Use this scored knowledge check to review the Seer Construction Intelligence architecture. The questions apply to both the Build and Launch paths.
 
+Instructor-led participants can complete this check using the recommended Lab 3A Launch path. Optional Lab 3B Build is not required.
+
 Estimated Time: 5 minutes
 
 ### Objectives
@@ -31,7 +33,7 @@ Estimated Time: 5 minutes
     - Vault secret.
     - Semantic store.
     - Container image.
-    > Object Storage is the governed source location used by the data sync connector.
+    > Object Storage is the governed source location. The generated helper reads the supplied PDF and loads it through the OCI Files and Vector Store Files APIs.
 
     Q: Which resource chunks, embeds, and stores the specification for file search?
     - Autonomous AI Database.
@@ -49,7 +51,7 @@ Estimated Time: 5 minutes
 
     Q: Which component executes the validated SQL against Autonomous AI Database?
     * ADB MCP Server.
-    - Object Storage data sync.
+    - The Files API.
     - OCIR.
     - Cloud Shell.
     > ADB MCP Server executes the approved SQL tool call.

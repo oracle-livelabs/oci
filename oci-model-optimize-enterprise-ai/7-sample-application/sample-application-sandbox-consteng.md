@@ -1,4 +1,4 @@
-# Lab 3A: Build the Sample Application
+# Lab 3B: Build the Sample Application (Optional)
 
 ## Introduction
 
@@ -6,7 +6,9 @@ In this lab, you extract, configure, and run Seer Construction Intelligence on y
 
 Estimated Time: 30 minutes
 
-Choose this Build path or Lab 3B's Launch path, not both. After this lab, continue directly to Lab 4. Build uses an OCI API signing key on your computer; it does not use a GenAI service API key or an OCIR auth token.
+**This is an optional lab recommended after the instructor-led event.** During the live event, use **Lab 3A: Launch** for the streamlined experience and continue with Labs 4 through 6; you do not need this Build lab to complete them. For later code-level exploration, download the full sample application source from **Sample App PAR** (also called **Configured sample app PAR**) in your LiveLabs **Environment Details** before your reservation expires.
+
+You can inspect the downloaded source at any time, but running the app against OCI requires an active reservation or your own configured OCI environment. The generated `.env` and PAR belong to the reservation; downloading the source does not keep those resources or credentials active. Self-paced developers can choose this path instead of Launch, then complete the Build instructions in Labs 4 and 5. Build uses an OCI API signing key on your computer; it does not use a GenAI service API key or an OCIR auth token.
 
 **File structure used throughout the lab.**
 
@@ -355,7 +357,7 @@ Before starting this lab:
 
     If you used `C:\labs\sample-app` or another extraction folder, change to that folder instead. In your editor, keep the filename exactly `.env`, not `.env.txt`.
 
-2. Add only the three resources that you created in Labs 1 and 2.
+2. Add only the three resources that you created in Labs 1 and 2. The Lab 1 helper printed the first two `.env` assignments after verifying ingestion; use those values and the semantic store OCID from Lab 2. Replace only the matching blank entries in the generated `.env`, not the entire file.
 
     ```text
     OCI_GENAI_PROJECT_OCID=<Project OCID>
@@ -471,7 +473,7 @@ Before starting this lab:
 3. If the app says it does not have enough information, verify:
 
     - The `OCI_GENAI_VECTOR_STORE_IDS` variable value in `.env`
-    - Data sync job status
+    - The Lab 1 helper's `--status` result and the completed PDF in the store's **Files** tab
     - Vector store file count
 
 4. Notice the steps the application took to generate the response as described in the terminal. After completion, review the metrics strip below the conversation: selected model, app response time, reported input/output tokens, and Responses API call count. Tokens include Responses API follow-up calls for this submission; separate NL2SQL and guardrail usage is not included. **Unavailable** means usage was not fully reported, not zero. Lab 4 uses these metrics for comparison.
@@ -523,7 +525,7 @@ Your exact answer can vary by model. Success means the answer is scoped to proje
 At this stage, Seer Construction Intelligence can retrieve specification evidence, query governed construction Gold views through the Semantic Store and ADB MCP, analyze an image prompt, and call models managed by OCI Enterprise AI.
 We've also observed that the same LLM is being used to serve all requests. We are going to change that in the next lab.
 
-You may now **proceed directly to Lab 4: Model Optimization**. Skip Lab 3B; it is the alternative deployment path, not an additional prerequisite. Keep the local app and its terminal running.
+You may now **proceed directly to Lab 4: Model Optimization** and follow its Build subsection. Lab 3A is the alternative Launch path, not an additional prerequisite. If you completed the instructor-led event using Launch, you can now repeat Labs 4 and 5 using code changes in this local Build app. Keep the local app and its terminal running.
 
 ## Learn More
 
