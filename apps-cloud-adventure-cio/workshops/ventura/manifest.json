@@ -8,11 +8,11 @@
         },
         {
             "title": "Lab 1: Create an AI Agent",
-            "filename": "../../04b-bo-agent/prc/bo-agent-prc.md"
+            "filename": "../../04b-bo-agent/hcm/bo-agent-hcm.md"
         },
         {
             "title": "Lab 2: Build a Workflow",
-            "filename": "../../04d-workflow-agent/prc/workflow-agent-prc.md"
+            "filename": "../../04d-workflow-agent/hcm/workflow-agent-hcm.md"
         },
         {
             "title": "Lab 3: Build an Agentic Workflow",

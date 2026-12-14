@@ -7,27 +7,23 @@
             "filename": "../../00-introduction/introduction.md"
         },
         {
-            "title": "Lab 1: Access Controls & Governance",
-            "filename": "../../01-risk/erp/risk-erp.md"
+            "title": "Lab 1: Create an AI Agent",
+            "filename": "../../04b-bo-agent/hcm/bo-agent-hcm.md"
         },
         {
-            "title": "Lab 2: Configure the UI",
-            "filename": "../../02-configure/hcm/configure-hcm.md"
-        },
-        {
-            "title": "Lab 3: Create an AI Agent",
-            "filename": "../../04a-rag-agent/hcm/rag-agent-hcm.md"
-        },
-        {
-            "title": "Lab 4: Build Workflow Agent",
+            "title": "Lab 2: Build a Workflow",
             "filename": "../../04d-workflow-agent/hcm/workflow-agent-hcm.md"
         },
         {
-            "title": "Lab 5: Extend the UI",
-            "filename": "../../03-extend/prc/extend-prc.md"
+            "title": "Lab 3: Build an Agentic Workflow",
+            "filename": "../../08a-workflow-agenticapp/scm/workflow-agenticapp-scm.md"
         },
         {
-            "title": "Lab 6: Analytics AI Sentiment",
+            "title": "Lab 4: Create an Agentic Application",
+            "filename": "../../08b-agentic-app/scm/agentic-app-scm.md"
+        },
+        {
+            "title": "Lab 5: Analytics with AI",
             "filename": "../../09-analytics/ai/analytics-ai.md"
         },
         {
