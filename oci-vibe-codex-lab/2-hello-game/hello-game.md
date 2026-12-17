@@ -1,48 +1,35 @@
-# Hello World, Game and Mobile App
+# Build and Publish with Codex in OCI Cloud Shell
 
 ## Introduction
 
-In this lab, you will use Codex CLI in OCI Cloud Shell to generate and publish a Hello World page. You can then build *Orbital Defense*, an original arcade game, and a mobile restaurant ordering app.
+Use Codex CLI in OCI Cloud Shell to build a Hello World page, the *Orbital Defense* arcade game, and a mobile restaurant ordering app. Publish each exercise to a private OCI Object Storage bucket and verify it in your browser.
 
 Estimated time: 30 min
 
 ### Objectives
 
-- Install and authenticate Codex CLI in Cloud Shell.
-- Generate a Hello World page and publish it from a private OCI Object Storage bucket.
-- Plan, build, and publish an arcade game and a mobile application.
+- Configure Codex CLI in OCI Cloud Shell.
+- Build and test a web page, an arcade game, and a mobile application.
+- Use `$deploy` to publish the exercises to a private OCI Object Storage bucket and open their time-limited, read-only links.
 
 ### Prerequisites
 
-To run Codex in Cloud Shell, complete the previous lab. Have your publishing compartment OCID and the OpenAI API key you obtained through either route in Lab 1 ready. If your instructor uses another provider, use the key they designate. You can open the browser examples in Tasks 2, 3, and 5 without an API key or Cloud Shell.
+Complete Lab 1. Have Codex CLI available in OCI Cloud Shell, along with your provider’s API key and the OCI compartment OCID for publishing.
 
-## Task 1: Install Codex CLI in Cloud Shell
+## Task 1: Configure Codex for the Lab
 
-1. In the OCI Console, select your lab region. Open **Developer Tools** and choose **Cloud Shell**. In the Cloud Shell **Network** menu, select **Public Network** so Cloud Shell can reach the Codex installer and your API endpoint. Cloud Shell comes with a pre-authenticated OCI CLI. Use the same Cloud Shell region throughout the Object Storage exercises. [Cloud Shell networking](https://docs.oracle.com/en-us/iaas/Content/API/Concepts/cloudshellintro_topic-Cloud_Shell_Networking.htm)
-
-2. Install Codex CLI. If prompted to start Codex now, press **Enter** to accept **No**.
-
-    ````
-    <copy>
-    cd $HOME
-    curl -fsSL https://chatgpt.com/codex/install.sh | sh
-    export PATH="$HOME/.local/bin:$PATH"
-    codex --version
-    </copy>
-    ````
-
-3. Download the [lab ZIP](files/oci-vibe-codex-lab.zip) and upload it to your Cloud Shell home directory using **Menu** > **Upload**. Unzip it from your home directory. The ZIP creates the `oci-vibe-codex` folder. If that folder already contains an earlier run you want to keep, rename it in Cloud Shell before unzipping.
+1. Open Cloud Shell in the OCI Console and confirm **Public Network** is selected. Use the same region throughout the Object Storage exercises.
+2. Download the [lab ZIP](files/oci-vibe-codex-lab.zip) and upload it to your Cloud Shell home directory using **Menu** > **Upload**. The ZIP creates the `oci-vibe-codex` folder. If that folder already exists, rename it in Cloud Shell before unzipping.
 
     ````
     <copy>
     cd ~
     unzip oci-vibe-codex-lab.zip
     cd ~/oci-vibe-codex
-    git init
     </copy>
     ````
 
-4. Configure Codex from the lab folder.
+3. Configure Codex from the lab folder.
 
     ````
     <copy>
@@ -54,12 +41,14 @@ To run Codex in Cloud Shell, complete the previous lab. Have your publishing com
 
     | Prompt | OpenAI | OCI Generative AI | Compatible gateway |
     | --- | --- | --- | --- |
-    | API base URL | Press **Enter** for `https://api.openai.com/v1`. | Enter the regional base URL, such as `https://inference.generativeai.eu-frankfurt-1.oci.oraclecloud.com/openai/v1`. | Enter the HTTPS base URL from your instructor. |
+    | API base URL | Press **Enter** for `https://api.openai.com/v1`. | Enter the base URL for the **project's region**, such as `https://inference.generativeai.eu-frankfurt-1.oci.oraclecloud.com/openai/v1`. | Enter the HTTPS base URL from your instructor. |
     | Model ID | Press **Enter** for the default, or enter the model ID from your instructor. | Enter the model ID from your instructor, such as `openai.gpt-6-astra`. | Enter the model ID from your instructor. |
     | OCI Generative AI project OCID | No prompt | Enter the required OCI Generative AI project OCID from your instructor. | No prompt |
     | API key | Enter your OpenAI API key. | Enter your OCI Generative AI API key. | Enter the API key for that gateway. |
 
     The Project OCID is required only for the OCI Responses API setup shown here. It identifies the OCI Generative AI project. The compartment OCID used to publish the exercises is a separate value. [OCI Responses API](https://docs.oracle.com/en-us/iaas/Content/generative-ai/responses-api.htm)
+
+    For OCI Generative AI, compare the region in the project OCID with the region in the API base URL. A project OCID beginning with `ocid1.generativeaiproject.oc1.eu-frankfurt-1.` requires the Frankfurt endpoint, even if your Cloud Shell session is in another region. The setup script stops before asking for your API key if the regions differ. Rerun `./setup_codex.sh` with the base URL shown in the error message, and use the model and API key provided for that region. [OCI project setup](https://docs.oracle.com/en-us/iaas/Content/generative-ai/use-project.htm)
 
     The key stays hidden when you paste it. Codex stores the credential in your Cloud Shell home directory under `~/.codex-oci-lab`. The lab files and browser examples require no embedded key. Confirm that Codex shows **API key configured**. Run `./setup_codex.sh` again from the lab folder if you need to change the URL, model, or key.
 
@@ -67,12 +56,12 @@ To run Codex in Cloud Shell, complete the previous lab. Have your publishing com
 
 ## Task 2: Hello World
 
-1. Open the `hello` directory and start Codex with the settings from Task 1.
+1. In Cloud Shell, open the `hello` directory and start Codex with the settings from Task 1.
 
     ````
     <copy>
     cd ~/oci-vibe-codex/hello
-    ../start_codex.sh
+    ../start_codex.sh --sandbox workspace-write --ask-for-approval on-request
     </copy>
     ````
 
@@ -84,31 +73,22 @@ To run Codex in Cloud Shell, complete the previous lab. Have your publishing com
 
     ![Interactive Codex CLI in Cloud Shell showing the Hello World prompt and Codex response](images/codex-cli-hello.jpg)
 
-4. Review the file Codex creates, then exit Codex. Publish the page from the lab directory.
+4. Review `hello/index.html`. Type **`$deploy`** in Codex to publish. On the first publish, give Codex the compartment OCID from Lab 1. The skill creates and saves a private bucket for the other exercises. See Task 6 for how to approve the publisher and open the one-hour, read-only link.
 
-    ````
-    <copy>
-    cd ~/oci-vibe-codex
-    ./bucket_publish_private.sh hello
-    </copy>
-    ````
-
-    When prompted, enter the compartment OCID from Lab 1. The script creates a private bucket, saves its name for later exercises, and prints a read-only link that expires after one hour.
-
-5. Open the printed link, check the heading, and click **Change greeting**. Keep the link out of screenshots and shared notes.
+5. Open the published link, check the heading, and click **Change greeting**. Keep private links out of screenshots and shared notes.
 
     ![Published Hello World page after clicking Change greeting](images/codex-hello-world.jpg)
 
-    [Open the Hello World example in your browser](files/examples/hello/index.html) if you are following along without Cloud Shell.
+    [Open the finished Hello World example](files/examples/hello/index.html).
 
 ## Task 3: Orbital Defense
 
-1. In Cloud Shell, open the game directory and start Codex.
+1. In Cloud Shell, open the `space-invaders` directory and start Codex.
 
     ````
     <copy>
     cd ~/oci-vibe-codex/space-invaders
-    ../start_codex.sh
+    ../start_codex.sh --sandbox workspace-write --ask-for-approval on-request
     </copy>
     ````
 
@@ -116,18 +96,9 @@ To run Codex in Cloud Shell, complete the previous lab. Have your publishing com
 
     > Build an original browser arcade shooter called Orbital Defense. The player moves a ship left and right along the bottom of the screen and fires at waves of aliens. Enemies advance in formations, descend toward the player, and fire back. Give the player destructible shields, three lives, a score, and a restart button. Make later waves faster. Use the arrow keys and Space on a keyboard, and add onscreen move and fire buttons for touch. Create original ships, enemies, visuals, and wave layouts. Put the game in `site/index.html`, `site/assets/styles.css`, and `site/assets/app.js`. Load both assets using paths relative to the HTML page.
 
-3. Review the files and exit Codex. Return to the lab directory and publish the game using the private bucket from Task 2.
+3. Review the generated files. Type **`$deploy`** in Codex to publish the game under a new prefix in the private bucket from Task 2. The one-hour, read-only link serves the page and its relative assets. Bucket listing is disabled. [Object Storage pre-authenticated requests for a prefix](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingpreauthenticatedrequests_topic-To_create_a_preauthenticated_request_for_all_objects_in_a_bucket.htm)
 
-    ````
-    <copy>
-    cd ~/oci-vibe-codex
-    ./bucket_publish_private.sh space-invaders
-    </copy>
-    ````
-
-    The script uploads the game to a new prefix in the private bucket and creates a one-hour, read-only link. The same link serves the page and its relative assets. Bucket listing is disabled. See Task 6 for the full publishing code. [Object Storage pre-authenticated requests for a prefix](https://docs.oracle.com/en-us/iaas/Content/Object/Tasks/usingpreauthenticatedrequests_topic-To_create_a_preauthenticated_request_for_all_objects_in_a_bucket.htm)
-
-4. Open the printed link. Start the game and try the keyboard and onscreen controls. Shoot an alien to check that the score increases. Take a hit to verify that you lose a life, then restart and confirm that the score and lives reset.
+4. Open the published link. Start the game and try the keyboard and onscreen controls. Shoot an alien to check that the score increases. Take a hit to verify that you lose a life, then restart and confirm that the score and lives reset.
 
     ![Orbital Defense showing the alien formation and shields during play](images/codex-orbital-defense.jpg)
 
@@ -135,12 +106,12 @@ To run Codex in Cloud Shell, complete the previous lab. Have your publishing com
 
 ## Task 4: Orbital Defense: plan + build
 
-1. Return to the game directory in Cloud Shell and start Codex.
+1. In Cloud Shell, return to the game directory and start Codex.
 
     ````
     <copy>
     cd ~/oci-vibe-codex/space-invaders
-    ../start_codex.sh
+    ../start_codex.sh --sandbox workspace-write --ask-for-approval on-request
     </copy>
     ````
 
@@ -150,25 +121,18 @@ To run Codex in Cloud Shell, complete the previous lab. Have your publishing com
 
 3. Review the plan and answer any questions. When ready, ask Codex to implement it and review the changes.
 
-4. Exit Codex and publish the updated game.
-
-    ````
-    <copy>
-    cd ~/oci-vibe-codex
-    ./bucket_publish_private.sh space-invaders
-    </copy>
-    ````
+4. Type **`$deploy`** in Codex to publish the updated game.
 
 5. Open the new link, score a hit, then pause and resume. Verify that the score and ship position are preserved.
 
 ## Task 5: Mobile App: plan + build
 
-1. In Cloud Shell, open the mobile app directory and start Codex.
+1. In Cloud Shell, open the `mobile` directory and start Codex.
 
     ````
     <copy>
     cd ~/oci-vibe-codex/mobile
-    ../start_codex.sh
+    ../start_codex.sh --sandbox workspace-write --ask-for-approval on-request
     </copy>
     ````
 
@@ -178,51 +142,37 @@ To run Codex in Cloud Shell, complete the previous lab. Have your publishing com
 
 3. Review the plan and answer any questions. When ready, ask Codex to build it and review the generated files.
 
-4. Exit Codex and publish the app.
+4. Review the generated files and type **`$deploy`** in Codex. The skill reuses the private bucket from Task 2.
 
-    ````
-    <copy>
-    cd ~/oci-vibe-codex
-    ./bucket_publish_private.sh mobile
-    </copy>
-    ````
-
-5. Open the printed link. Add two menu items, change a quantity, and remove an item. Check that the total updates, then review the order and confirm that the app shows a confirmation.
+5. Open the published link and narrow the browser window to check the mobile layout. Add two items, change a quantity, and remove an item. Verify that the total updates, then review and confirm the simulated order. Start a new order and check that the cart is empty.
 
     ![Mobile restaurant ordering app showing the menu and order total](images/codex-restaurant.jpg)
 
     [Open the restaurant ordering example in your browser](files/examples/mobile/index.html). The example simulates an order and does not send it to a restaurant.
 
-## Task 6: Skills
+## Task 6: Using the Publish Skill
 
-The arcade game and mobile app each include a `deploy` skill. A skill is a folder containing a `SKILL.md` file with a name, description, and instructions that Codex can follow. [Codex skills](https://learn.chatgpt.com/docs/build-skills)
+Each exercise includes a `$deploy` skill in `.agents/skills/deploy/SKILL.md`. Open the exercise itself as your Codex project so Codex can find the skill. In Cloud Shell, start Codex from the exercise folder using the command in Tasks 2–5. [Codex skills](https://learn.chatgpt.com/docs/build-skills)
 
-1. In Cloud Shell, open the game directory and read the skill.
-
-    ````
-    <copy>
-    cd ~/oci-vibe-codex/space-invaders
-    cat .agents/skills/deploy/SKILL.md
-    </copy>
-    ````
-
-2. Start Codex from the game directory.
-
-    ````
-    <copy>
-    ../start_codex.sh
-    </copy>
-    ````
-
-    Type **`$deploy`** in Codex. It uses the private bucket saved in Task 2. Cloud Shell's OCI CLI may need to run outside the Codex sandbox. If Codex asks for permission, check that the command runs the supplied publisher for your exercise and bucket, then approve it. If you cannot approve the command, exit Codex and run the publisher directly as in Task 3 or Task 5.
-
-3. The skill runs the same publishing script from Tasks 3–5. It saves the new link in a private temporary file and tells you which file to read. Exit Codex, display that file in Cloud Shell, and open the link in your browser. Keep the link out of the conversation and shared notes.
+1. Type **`$deploy`** in the exercise's Codex session. Publish Hello World first so the skill can create and save the private bucket. After that, use `$deploy` in each exercise session to publish to the same bucket.
+2. If Codex asks for permission, check that it is running the supplied publisher for your exercise and approve it. The OCI CLI may need to run outside the Codex sandbox.
+3. Codex reports the path to a private temporary file containing the link. From the same shell environment, use `cat` with the reported path and open the URL in your browser. In Cloud Shell, exit Codex to return to the shell prompt. Keep the link out of the conversation and shared notes.
 
     ![Cloud Shell verification of private publishing for all three exercises](images/codex-publishing-verification.jpg)
 
+### Terminal fallback
+
+If Codex cannot access your OCI CLI configuration or you cannot approve the publisher in Codex, run the matching command from the extracted lab folder in your configured Bash terminal. Use the same Object Storage region for all three exercises.
+
+```bash
+./bucket_publish_private.sh hello
+./bucket_publish_private.sh space-invaders
+./bucket_publish_private.sh mobile
+```
+
 ### Private publishing code
 
-The commands in Tasks 2–5 run this script. You can read the code here or open `bucket_publish_private.sh` in the lab folder.
+The `$deploy` skill calls this script. You can read the code here or open `bucket_publish_private.sh` in the lab folder.
 
 ```bash
 #!/usr/bin/env bash
@@ -239,7 +189,7 @@ bucket=${2:-}
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 bucket_file="$script_dir/.private-bucket"
 region=${OCI_CLI_REGION:-${OCI_REGION:-${OCI_CLI_PROFILE:-}}}
-: "${region:?Run this script in OCI Cloud Shell}"
+: "${region:?Set OCI_CLI_REGION to your Object Storage region or run this script in Cloud Shell}"
 
 site="$script_dir/$exercise/site"
 if [[ "$exercise" == hello ]]; then
@@ -284,7 +234,9 @@ fi
 
 prefix="$exercise/$deployment/"
 object_name="${prefix}index.html"
-expires=$(date -u -d '+1 hour' '+%Y-%m-%dT%H:%M:%SZ')
+if ! expires=$(date -u -d '+1 hour' '+%Y-%m-%dT%H:%M:%SZ' 2>/dev/null); then
+  expires=$(date -u -v+1H '+%Y-%m-%dT%H:%M:%SZ')
+fi
 
 if [[ "$exercise" == hello ]]; then
   oci os object put --region "$region" --bucket-name "$bucket" \
@@ -328,11 +280,9 @@ printf 'https://objectstorage.%s.oraclecloud.com%s\n' "$region" "$access_uri"
 
 ## Task 7: More models
 
-Optionally, run `./setup_codex.sh` again from the lab folder and enter another model ID supported by your endpoint. Repeat one exercise and compare the results.
+In Cloud Shell, you can run `./setup_codex.sh` again from the lab folder and enter another model ID supported by your endpoint. Repeat one exercise and compare the results.
 
-## END
-
-Congratulations! You have finished the lab.
+## Finish the Lab
 
 Exit Codex and sign out of the lab configuration.
 
@@ -343,8 +293,9 @@ cd ~/oci-vibe-codex
 </copy>
 ````
 
+**Please proceed to the [next lab](#next).**
+
 ## Acknowledgements
 
 - **Author**
     - Marc Gueury, AI Agents Black Belt
-    - Ilayda Temir, Generative AI Black Belt

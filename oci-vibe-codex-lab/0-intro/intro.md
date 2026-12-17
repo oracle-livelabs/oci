@@ -4,32 +4,35 @@
 
 This workshop introduces *Vibe Coding*, a development workflow in which you describe what you want to build in natural language, review the generated code, and refine it through follow-up prompts.
 
-You will use Codex CLI in OCI Cloud Shell with an API key for your chosen model provider. The default configuration uses the OpenAI API. You can also use an instructor-provided compatible gateway or an OCI Generative AI project with a model that supports the Responses API.
+- Labs 1 and 2 use Codex CLI in OCI Cloud Shell. 
+- Lab 3 uses Codex in ChatGPT Desktop to build the same exercises.
 
-Estimated Workshop Time: 60 minutes
+Estimated Workshop Time: 90 minutes
 
 ### What You Will Learn
 
-- Install and authenticate Codex CLI in OCI Cloud Shell.
+- Set up Codex CLI in OCI Cloud Shell and use Codex in ChatGPT Desktop.
 - Generate a Hello World page and publish it from a private OCI Object Storage bucket.
 - Plan, build, and test an arcade game and a mobile restaurant ordering app.
-- Use a Codex skill to publish an exercise with a time-limited, read-only link.
+- Use the `$deploy` skill to publish all three exercises with time-limited, read-only links.
 
-### Lab 1: Installation
+### Lab 1: Set Up Codex in OCI Cloud Shell
 
-Prepare your OCI compartment, verify Cloud Shell network access, and check that you have permission to publish to Object Storage. Create a project API key through your organization’s OpenAI API contract or set up your own OpenAI API access. If you use the OCI Responses API, prepare an OCI Generative AI API key and project OCID.
+Install Codex CLI, prepare an Object Storage compartment, and get credentials for your model provider. The default configuration uses the OpenAI API. You can also use an instructor-provided compatible gateway or an OCI Generative AI project that supports the Responses API.
 
 ![OCI Cloud Shell with Public Network access](images/cloud-shell-public-network.png)
 
-### Lab 2: Vibe Coding
+### Lab 2: Build and Publish with Codex in OCI Cloud Shell
 
-Install Codex CLI and create a Hello World page. Then try the *Orbital Defense* arcade game and a mobile restaurant ordering app. Publish each exercise from a private bucket and verify it in your browser.
+Build a Hello World page, the *Orbital Defense* arcade game, and a mobile restaurant ordering app. Publish each exercise to a private Object Storage bucket and test it in your browser.
 
-![Published Hello World page built with Codex](images/codex-hello-world.jpg)
+![Published Hello World page built with Codex](images/codex-cloud-shell.png)
 
-## About This Workshop
+### Lab 3: Build with Codex in ChatGPT Desktop
 
-You will use one Cloud Shell session for the exercises and OCI Object Storage to share the results.
+Build the same Hello World page, arcade game, and mobile restaurant ordering app in local projects on your computer. Test the files your desktop Codex chats generate in your browser. You can complete this lab independently with your ChatGPT account.
+
+![ChatGPT Desktop](images/codex-desktop.png)
 
 **Please proceed to the [next lab](#next).**
 
