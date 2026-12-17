@@ -138,13 +138,13 @@ Complete Lab 1. Have Codex CLI available in OCI Cloud Shell, along with your pro
 
 2. Enter this prompt in Codex.
 
-    > Plan a mobile-first restaurant ordering app in `site/index.html`, `site/assets/styles.css`, and `site/assets/app.js`. Show a restaurant menu with categories, item names, and prices. Let diners add items to an order, change quantities, remove items, and see the updated total. Add a review step and a confirmation screen for a simulated order. Keep everything in the browser and use paths relative to `index.html` for the assets. Wait for my approval before creating files.
+    > Plan a mobile-first restaurant ordering app in `site/index.html`, `site/assets/styles.css`, and `site/assets/app.js`. Show a restaurant menu with categories, item names, and prices. Let diners add items to an order, change quantities, remove items, and see the updated total. Add a review step and a confirmation screen for a simulated order. Keep the confirmation screen hidden and out of the way on initial load and throughout menu browsing, cart editing, and order review. Make sure CSS preserves its hidden state. Show it only after the diner submits the simulated order. Hide it again and clear the cart when the diner starts a new order. Keep everything in the browser and use paths relative to `index.html` for the assets. Wait for my approval before creating files.
 
 3. Review the plan and answer any questions. When ready, ask Codex to build it and review the generated files.
 
 4. Review the generated files and type **`$deploy`** in Codex. The skill reuses the private bucket from Task 2.
 
-5. Open the published link and narrow the browser window to check the mobile layout. Add two items, change a quantity, and remove an item. Verify that the total updates, then review and confirm the simulated order. Start a new order and check that the cart is empty.
+5. Open the published link and narrow the browser window to check the mobile layout. Verify that the menu is usable and the confirmation screen is hidden. Add two items, change a quantity, and remove an item. Verify that the total updates and that the confirmation screen stays hidden during review. Submit the simulated order and check that the confirmation appears. Start a new order and verify that the confirmation disappears and the cart is empty.
 
     ![Mobile restaurant ordering app showing the menu and order total](images/codex-restaurant.jpg)
 
