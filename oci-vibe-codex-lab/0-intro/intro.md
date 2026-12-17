@@ -17,7 +17,7 @@ Estimated Workshop Time: 60 minutes
 
 ### Lab 1: Installation
 
-Prepare your OCI compartment, verify Cloud Shell network access, and check that you have permission to publish to Object Storage. If you choose OCI Generative AI, you will also prepare the API key and project. The lab includes an optional Dedicated AI Cluster (DAC) walkthrough for importing an open-weight model.
+Prepare your OCI compartment, verify Cloud Shell network access, and check that you have permission to publish to Object Storage. Create a project API key through your organization’s OpenAI API contract or set up your own OpenAI API access. If you use the OCI Responses API, prepare an OCI Generative AI API key and project OCID.
 
 ![OCI Cloud Shell with Public Network access](images/cloud-shell-public-network.png)
 

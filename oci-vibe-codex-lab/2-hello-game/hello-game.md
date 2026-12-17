@@ -14,7 +14,7 @@ Estimated time: 30 min
 
 ### Prerequisites
 
-Complete the previous lab. Have your publishing compartment OCID and the API key for your chosen provider ready.
+To run Codex in Cloud Shell, complete the previous lab. Have your publishing compartment OCID and the OpenAI API key you obtained through either route in Lab 1 ready. If your instructor uses another provider, use the key they designate. You can open the browser examples in Tasks 2, 3, and 5 without an API key or Cloud Shell.
 
 ## Task 1: Install Codex CLI in Cloud Shell
 
@@ -56,10 +56,12 @@ Complete the previous lab. Have your publishing compartment OCID and the API key
     | --- | --- | --- | --- |
     | API base URL | Press **Enter** for `https://api.openai.com/v1`. | Enter the regional base URL, such as `https://inference.generativeai.eu-frankfurt-1.oci.oraclecloud.com/openai/v1`. | Enter the HTTPS base URL from your instructor. |
     | Model ID | Press **Enter** for the default, or enter the model ID from your instructor. | Enter the model ID from your instructor, such as `openai.gpt-6-astra`. | Enter the model ID from your instructor. |
-    | OCI Generative AI project OCID | | Enter the project OCID from Lab 1 or your instructor. | |
+    | OCI Generative AI project OCID | No prompt | Enter the required OCI Generative AI project OCID from your instructor. | No prompt |
     | API key | Enter your OpenAI API key. | Enter your OCI Generative AI API key. | Enter the API key for that gateway. |
 
-    The key stays hidden when you paste it. Confirm that Codex shows **API key configured**. Run `./setup_codex.sh` again from the lab folder if you need to change the URL, model, or key.
+    The Project OCID is required only for the OCI Responses API setup shown here. It identifies the OCI Generative AI project. The compartment OCID used to publish the exercises is a separate value. [OCI Responses API](https://docs.oracle.com/en-us/iaas/Content/generative-ai/responses-api.htm)
+
+    The key stays hidden when you paste it. Codex stores the credential in your Cloud Shell home directory under `~/.codex-oci-lab`. The lab files and browser examples require no embedded key. Confirm that Codex shows **API key configured**. Run `./setup_codex.sh` again from the lab folder if you need to change the URL, model, or key.
 
     ![Codex login status in Cloud Shell](images/codex-api-key-configured.jpg)
 
