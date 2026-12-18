@@ -21,6 +21,8 @@ Complete Lab 1. Have Codex CLI available in OCI Cloud Shell, along with your pro
 1. Open Cloud Shell in the OCI Console and confirm **Public Network** is selected. Use the same region throughout the Object Storage exercises.
 2. Download the [lab ZIP](files/oci-vibe-codex-lab.zip) and upload it to your Cloud Shell home directory using **Menu** > **Upload**. The ZIP creates the `oci-vibe-codex` folder. If that folder already exists, rename it in Cloud Shell before unzipping.
 
+    ![Cloud Shell Upload](images/console-upload.png)
+
     ````
     <copy>
     cd ~
@@ -51,12 +53,12 @@ Complete Lab 1. Have Codex CLI available in OCI Cloud Shell, along with your pro
 
 ## Task 2: Hello World
 
-1. In Cloud Shell, open the `hello` directory and start Codex with the settings from Task 1.
+1. In Cloud Shell, open the `hello` directory and start Codex. The launcher uses the model settings from Task 1 and asks for approval when publishing needs OCI network access.
 
     ````
     <copy>
     cd ~/oci-vibe-codex/hello
-    ../start_codex.sh --sandbox workspace-write --ask-for-approval on-request
+    ../start_codex.sh
     </copy>
     ````
 
@@ -83,7 +85,7 @@ Complete Lab 1. Have Codex CLI available in OCI Cloud Shell, along with your pro
     ````
     <copy>
     cd ~/oci-vibe-codex/space-invaders
-    ../start_codex.sh --sandbox workspace-write --ask-for-approval on-request
+    ../start_codex.sh
     </copy>
     ````
 
@@ -106,7 +108,7 @@ Complete Lab 1. Have Codex CLI available in OCI Cloud Shell, along with your pro
     ````
     <copy>
     cd ~/oci-vibe-codex/space-invaders
-    ../start_codex.sh --sandbox workspace-write --ask-for-approval on-request
+    ../start_codex.sh
     </copy>
     ````
 
@@ -127,7 +129,7 @@ Complete Lab 1. Have Codex CLI available in OCI Cloud Shell, along with your pro
     ````
     <copy>
     cd ~/oci-vibe-codex/mobile
-    ../start_codex.sh --sandbox workspace-write --ask-for-approval on-request
+    ../start_codex.sh
     </copy>
     ````
 
@@ -160,25 +162,20 @@ description: Publish the current Hello World, Orbital Defense, or mobile app exe
 
 1. Run from the current exercise directory (&#96;hello&#96;, &#96;space-invaders&#96;, or &#96;mobile&#96;). Use &#96;bucket_publish_private.sh&#96; from the parent lab directory. It uses the configured Object Storage region and reuses the bucket recorded in the lab's &#96;.private-bucket&#96; file.
 2. For the first Hello World publish, if there is no saved bucket or explicitly supplied bucket, ask for the compartment OCID from Lab 1. Set &#96;compartment_ocid&#96; to that value as a quoted shell variable in the same command that runs the publisher. Later publishes use the saved bucket. If the learner specifies a different private bucket, append its quoted name as the second argument to the publisher.
-3. Pass the compartment OCID on standard input because the publisher runs noninteractively from Codex. Capture the link in a private temporary file.
+3. Request approval for the publisher with OCI network access before running it. In Codex CLI, use &#96;sandbox_permissions: "require_escalated"&#96; for the publisher command below when the tool supports it. Ask only to run this command for the current exercise. The sandbox can block OCI network access with &#96;[Errno 1] Operation not permitted&#96;. If a sandboxed attempt hits that error before reaching OCI, request approval to retry the same command with network access. If approval is denied or unavailable, stop and point the learner to the lab’s Known issues section. Pass the compartment OCID on standard input and print the publisher’s URL only after it succeeds.
 
    &#96;&#96;&#96;bash
    set -euo pipefail
    lab_root=$(cd .. &amp;&amp; pwd)
    exercise=$(basename "$PWD")
-   link_file=$(mktemp)
-   if printf '%s\n' "${compartment_ocid:-}" |
-     "$lab_root/bucket_publish_private.sh" "$exercise" &gt;"$link_file"; then
-     printf 'Published link saved to %s\n' "$link_file"
-   else
-     rm -f -- "$link_file"
-     exit 1
-   fi
+   link=$(printf '%s\n' "${compartment_ocid:-}" |
+     "$lab_root/bucket_publish_private.sh" "$exercise")
+   printf '%s\n' "$link"
    &#96;&#96;&#96;
 
-4. On success, report the file path so the learner can open the link from the same environment. Keep the link itself out of the conversation. On failure, report the publisher's error.</code></pre>
+4. On success, show the bare URL on its own line in the final Codex response so the Cloud Shell terminal can detect it. Copy it exactly as printed. Do not wrap it in Markdown link syntax, brackets, angle brackets, or backticks, and do not put punctuation after it. Report the expiry on a separate line if the publisher provides it. On failure, report the publisher's error.</code></pre>
 
-If Codex asks for permission, check that it is running `bucket_publish_private.sh` for the current exercise, then approve it. To open the result, exit Codex and use `cat` in Cloud Shell with the temporary file path Codex reports. Keep the link out of the conversation and shared notes.
+Codex asks for approval to run the publisher with OCI network access. Check that the command runs `bucket_publish_private.sh` for the current exercise, then approve it. Open the URL shown on its own line in Codex’s success message. The link gives anyone who has it read access to the exercise until it expires.
 
 ## Task 7: More models
 
@@ -197,6 +194,33 @@ cd ~/oci-vibe-codex
 
 ## Known issues
 
+### Codex cannot find `$deploy`
+
+In Cloud Shell, go to the exercise folder and check for the skill before starting a new Codex session. For Hello World, run:
+
+```bash
+cd ~/oci-vibe-codex/hello
+ls -l .agents/skills/deploy/SKILL.md
+../start_codex.sh
+```
+
+At the Codex prompt, type `$deploy` and select **deploy** from the skill picker. For the other exercises, use the `space-invaders` or `mobile` folder. If `SKILL.md` is missing, download the current Lab 2 ZIP from Task 1 and extract it into a fresh folder so you keep any work from your earlier copy.
+
+### Codex cannot request OCI network approval
+
+If `$deploy` says the session cannot approve OCI network access before running the publisher, exit Codex with `/exit`. Relaunch it from the exercise folder with the current lab launcher, which starts Codex in workspace-write mode with approvals on request. For Hello World, run this in Cloud Shell:
+
+```bash
+cd ~/oci-vibe-codex/hello
+../start_codex.sh
+```
+
+Type `$deploy` in the new session. Check that the approval prompt runs `bucket_publish_private.sh` for your exercise, then approve it. If the new session still cannot request approval, use the Cloud Shell publisher commands below.
+
+### Publish issue
+
+If the publisher reports a read-only `/etc/extensions/climetrics/num_invocations` file, install the current Lab 2 ZIP. Its publisher gives OCI CLI a temporary writable metrics directory when the Cloud Shell counter is read-only. Restart Codex from the exercise folder and retry `$deploy`. If Codex asks to retry with OCI network access, verify that it is running the same publisher command for your exercise before approving it.
+
 If Codex cannot access the OCI CLI or you cannot approve the publisher in Codex, exit Codex and return to `~/oci-vibe-codex`. In Cloud Shell, run the command for your exercise. Use the same Object Storage region for all three exercises.
 
 ```bash
@@ -204,6 +228,17 @@ If Codex cannot access the OCI CLI or you cannot approve the publisher in Codex,
 ./bucket_publish_private.sh space-invaders
 ./bucket_publish_private.sh mobile
 ```
+
+### No space left in Cloud Shell
+
+The cloud Shell has a limit of 5GB. It can be full with such test.
+First try to understand where the space is taken.
+
+```bash
+find . ! -name . -prune -type d -exec du -sh {} + | sort -h
+```
+
+Then delete the one that are not used anymore.
 
 **Please proceed to the [next lab](#next).**
 
