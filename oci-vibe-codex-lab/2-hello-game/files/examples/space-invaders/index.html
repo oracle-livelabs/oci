@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a1018">
+    <meta name="description" content="Orbital Defense — an original arcade shooter. Hold the line against an incoming alien fleet.">
+    <title>Orbital Defense · Sector 07</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <script src="assets/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Orbital Defense home"><span class="brand-icon">✳</span> OD<span class="brand-divider">/</span><span class="brand-label">ORBITAL COMMAND</span></a>
+        <span class="connection"><span class="status-dot"></span> SECTOR 07 <span class="connection-extra">/ UPLINK ACTIVE</span></span>
+      </header>
+
+      <section class="heading" aria-labelledby="title">
+        <div><p class="eyebrow">EARTH'S LAST LINE OF DEFENSE</p><h1 id="title">ORBITAL<span>DEFENSE</span><span class="title-dot">.</span></h1><p class="subtitle">One ship. An incoming fleet. Hold the line.</p></div>
+        <div class="edition"><span>01 — ∞</span><br>ENDLESS ARCADE</div>
+      </section>
+
+      <div class="game-layout">
+        <section class="game-panel" aria-label="Orbital Defense game">
+          <div class="hud">
+            <div class="hud-item"><span class="label">SCORE</span><strong id="score">000000</strong></div>
+            <div class="hud-item high-score"><span class="label">PERSONAL BEST</span><strong id="best">000000</strong></div>
+            <div class="hud-item"><span class="label">WAVE</span><strong id="wave">01</strong></div>
+            <div class="hud-item lives-item"><span class="label">HULL INTEGRITY</span><strong id="lives" aria-label="3 lives remaining">▲ ▲ ▲</strong></div>
+          </div>
+          <div class="arena" id="arena">
+            <canvas id="game" width="960" height="660" tabindex="0" aria-label="Game field: move with Left and Right arrow keys, fire with Space. Press P or use the Pause/Resume button to pause or resume.">Your browser needs canvas support to play Orbital Defense.</canvas>
+            <div class="arena-corner top-left"></div><div class="arena-corner top-right"></div><div class="arena-corner bottom-left"></div><div class="arena-corner bottom-right"></div>
+            <div class="overlay" id="overlay">
+              <div class="overlay-content">
+                <span class="overlay-kicker" id="overlay-kicker">INCOMING TRANSMISSION</span>
+                <div class="hero-emblem" aria-hidden="true">⌁</div>
+                <h2 id="overlay-title">THEY'RE GETTING<br>CLOSER.</h2>
+                <p id="overlay-description">Take command of the Vesper interceptor.<br>Protect the orbital perimeter. Survive the swarm.</p>
+                <button class="primary-button" id="start-button" type="button">LAUNCH INTERCEPTOR <span>↗</span></button>
+                <span class="overlay-hint" id="overlay-hint">ARROW KEYS TO MOVE · SPACE TO FIRE</span>
+              </div>
+            </div>
+            <div class="wave-announcement" id="wave-announcement" aria-live="polite"></div>
+          </div>
+          <div class="game-toolbar"><span><span class="status-dot" id="game-status-dot"></span><span id="game-status">AWAITING LAUNCH</span></span><div><button id="pause-button" type="button" disabled aria-label="Pause game">Ⅱ <span>PAUSE</span></button><button id="restart-button" type="button">↻ <span>RESTART</span></button></div></div>
+          <div class="touch-controls" aria-label="Touch game controls"><div><button id="move-left" type="button" aria-label="Move left">←</button><button id="move-right" type="button" aria-label="Move right">→</button></div><button id="fire-button" type="button">FIRE <span>⌖</span></button></div>
+        </section>
+
+        <aside class="sidebar" aria-label="Mission briefing">
+          <section class="briefing"><p class="eyebrow">MISSION / 001</p><h2>Don't let them<br>through.</h2><p>The perimeter is all that stands between the swarm and home. Make every shot count.</p><div class="sector-map" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="planet"></div><span class="satellite">◆</span><span class="map-label">TERRA / PROTECTED ZONE</span></div></section>
+          <section class="field-guide"><h3><span>01</span> KNOW YOUR ENEMY</h3><div class="enemy-row"><svg class="enemy-icon scout" viewBox="0 0 48 32" aria-hidden="true"><path d="M24 3 35 12 43 7 39 25 30 21 24 29 18 21 9 25 5 7 13 12Z"/><path class="eye" d="M16 14h5v4h-5zm11 0h5v4h-5z"/></svg><div>DRIFTER<small>Light scout</small></div><span>100 <small>PT</small></span></div><div class="enemy-row"><svg class="enemy-icon striker" viewBox="0 0 48 32" aria-hidden="true"><path d="m24 2 9 7 9 1 4 14-10-4-4 9-8-6-8 6-4-9-10 4 4-14 9-1Z"/><path class="eye" d="M14 13h7v4h-7zm13 0h7v4h-7z"/></svg><div>STINGER<small>Assault unit</small></div><span>150 <small>PT</small></span></div><div class="enemy-row"><svg class="enemy-icon sentinel" viewBox="0 0 48 32" aria-hidden="true"><path d="m24 1 10 5 3 6 9 2-3 15-9-5-10 6-10-6-9 5-3-15 9-2 3-6Z"/><path class="eye" d="M13 14h8v4h-8zm14 0h8v4h-8z"/></svg><div>WARDEN<small>Armored · 2 hits</small></div><span>250 <small>PT</small></span></div></section>
+          <section class="controls-guide"><h3><span>02</span> FLIGHT CONTROLS</h3><div><span><kbd>←</kbd> <kbd>→</kbd></span><span>Move ship</span></div><div><kbd class="space-key">SPACE</kbd><span>Fire / hold</span></div><div><kbd>P</kbd><span>Pause / resume</span></div><p>Press P or tap Pause/Resume.<br>Shields absorb fire from both sides.<br>New wave, fresh shields. Stay moving.</p></section>
+          <div class="lives-note"><span>✦</span> THREE LIVES. NO REINFORCEMENTS.</div>
+        </aside>
+      </div>
+      <footer><span>BUILT FOR THE LAST DEFENDER.</span><span class="footer-right">NO DOWNLOADS. JUST DETERMINATION. <span>↗</span></span></footer>
+      <div class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></div>
+    </main>
+  </body>
+</html>
