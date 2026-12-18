@@ -39,16 +39,11 @@ Complete Lab 1. Have Codex CLI available in OCI Cloud Shell, along with your pro
 
     Fill in the prompts using the values for your provider.
 
-    | Prompt | OpenAI | OCI Generative AI | Compatible gateway |
-    | --- | --- | --- | --- |
-    | API base URL | Press **Enter** for `https://api.openai.com/v1`. | Enter the base URL for the **project's region**, such as `https://inference.generativeai.eu-frankfurt-1.oci.oraclecloud.com/openai/v1`. | Enter the HTTPS base URL from your instructor. |
-    | Model ID | Press **Enter** for the default, or enter the model ID from your instructor. | Enter the model ID from your instructor, such as `openai.gpt-6-astra`. | Enter the model ID from your instructor. |
-    | OCI Generative AI project OCID | No prompt | Enter the required OCI Generative AI project OCID from your instructor. | No prompt |
-    | API key | Enter your OpenAI API key. | Enter your OCI Generative AI API key. | Enter the API key for that gateway. |
-
-    The Project OCID is required only for the OCI Responses API setup shown here. It identifies the OCI Generative AI project. The compartment OCID used to publish the exercises is a separate value. [OCI Responses API](https://docs.oracle.com/en-us/iaas/Content/generative-ai/responses-api.htm)
-
-    For OCI Generative AI, compare the region in the project OCID with the region in the API base URL. A project OCID beginning with `ocid1.generativeaiproject.oc1.eu-frankfurt-1.` requires the Frankfurt endpoint, even if your Cloud Shell session is in another region. The setup script stops before asking for your API key if the regions differ. Rerun `./setup_codex.sh` with the base URL shown in the error message, and use the model and API key provided for that region. [OCI project setup](https://docs.oracle.com/en-us/iaas/Content/generative-ai/use-project.htm)
+    | Prompt | OpenAI | Compatible gateway |
+    | --- | --- | --- |
+    | API base URL | Press **Enter** for `https://api.openai.com/v1`. | Enter the HTTPS base URL from your instructor. |
+    | Model ID | Press **Enter** for the default, or enter the model ID from your instructor. | Enter the model ID from your instructor ex: `openai.gpt-6-astra`. |
+    | API key | Enter your OpenAI API key. | Enter the API key for that gateway. |
 
     The key stays hidden when you paste it. Codex stores the credential in your Cloud Shell home directory under `~/.codex-oci-lab`. The lab files and browser examples require no embedded key. Confirm that Codex shows **API key configured**. Run `./setup_codex.sh` again from the lab folder if you need to change the URL, model, or key.
 
@@ -146,137 +141,44 @@ Complete Lab 1. Have Codex CLI available in OCI Cloud Shell, along with your pro
 
 5. Open the published link and narrow the browser window to check the mobile layout. Verify that the menu is usable and the confirmation screen is hidden. Add two items, change a quantity, and remove an item. Verify that the total updates and that the confirmation screen stays hidden during review. Submit the simulated order and check that the confirmation appears. Start a new order and verify that the confirmation disappears and the cart is empty.
 
-    ![Mobile restaurant ordering app showing the menu and order total](images/codex-restaurant.jpg)
+    ![Mobile restaurant ordering app showing the menu and order total](images/codex-restaurant.png)
 
     [Open the restaurant ordering example in your browser](files/examples/mobile/index.html). The example simulates an order and does not send it to a restaurant.
 
-## Task 6: Using the Publish Skill
+## Task 6: Understand the Deploy Skill
 
-Each exercise includes a `$deploy` skill in `.agents/skills/deploy/SKILL.md`. Open the exercise itself as your Codex project so Codex can find the skill. In Cloud Shell, start Codex from the exercise folder using the command in Tasks 2–5. [Codex skills](https://learn.chatgpt.com/docs/build-skills)
+A Codex skill is a reusable set of instructions for a specific task. Its `SKILL.md` file starts with a name and a description that help Codex identify when to use it. The rest of the file tells Codex how to carry out the task. [Codex skills](https://learn.chatgpt.com/docs/build-skills)
 
-1. Type **`$deploy`** in the exercise's Codex session. Publish Hello World first so the skill can create and save the private bucket. After that, use `$deploy` in each exercise session to publish to the same bucket.
-2. If Codex asks for permission, check that it is running the supplied publisher for your exercise and approve it. The OCI CLI may need to run outside the Codex sandbox.
-3. Codex reports the path to a private temporary file containing the link. From the same shell environment, use `cat` with the reported path and open the URL in your browser. In Cloud Shell, exit Codex to return to the shell prompt. Keep the link out of the conversation and shared notes.
+Each exercise includes the same skill at `.agents/skills/deploy/SKILL.md`. Start Codex from the exercise folder and type `$deploy` to invoke it. The skill tells Codex when to ask for the compartment OCID, how to call the supplied publisher, and where to save the private link.
 
-    ![Cloud Shell verification of private publishing for all three exercises](images/codex-publishing-verification.jpg)
+<pre><code>---
+name: deploy
+description: Publish the current Hello World, Orbital Defense, or mobile app exercise to private OCI Object Storage and create a time-limited, read-only link.
+---
 
-### Terminal fallback
+# Deploy the Current Exercise
 
-If Codex cannot access your OCI CLI configuration or you cannot approve the publisher in Codex, run the matching command from the extracted lab folder in your configured Bash terminal. Use the same Object Storage region for all three exercises.
+1. Run from the current exercise directory (&#96;hello&#96;, &#96;space-invaders&#96;, or &#96;mobile&#96;). Use &#96;bucket_publish_private.sh&#96; from the parent lab directory. It uses the configured Object Storage region and reuses the bucket recorded in the lab's &#96;.private-bucket&#96; file.
+2. For the first Hello World publish, if there is no saved bucket or explicitly supplied bucket, ask for the compartment OCID from Lab 1. Set &#96;compartment_ocid&#96; to that value as a quoted shell variable in the same command that runs the publisher. Later publishes use the saved bucket. If the learner specifies a different private bucket, append its quoted name as the second argument to the publisher.
+3. Pass the compartment OCID on standard input because the publisher runs noninteractively from Codex. Capture the link in a private temporary file.
 
-```bash
-./bucket_publish_private.sh hello
-./bucket_publish_private.sh space-invaders
-./bucket_publish_private.sh mobile
-```
+   &#96;&#96;&#96;bash
+   set -euo pipefail
+   lab_root=$(cd .. &amp;&amp; pwd)
+   exercise=$(basename "$PWD")
+   link_file=$(mktemp)
+   if printf '%s\n' "${compartment_ocid:-}" |
+     "$lab_root/bucket_publish_private.sh" "$exercise" &gt;"$link_file"; then
+     printf 'Published link saved to %s\n' "$link_file"
+   else
+     rm -f -- "$link_file"
+     exit 1
+   fi
+   &#96;&#96;&#96;
 
-### Private publishing code
+4. On success, report the file path so the learner can open the link from the same environment. Keep the link itself out of the conversation. On failure, report the publisher's error.</code></pre>
 
-The `$deploy` skill calls this script. You can read the code here or open `bucket_publish_private.sh` in the lab folder.
-
-```bash
-#!/usr/bin/env bash
-# Publish a lab exercise through a one-hour, read-only Object Storage link.
-set -euo pipefail
-
-if [[ $# -lt 1 || $# -gt 2 || ( "$1" != hello && "$1" != mobile && "$1" != space-invaders ) ]]; then
-  echo "Usage: $0 {hello|mobile|space-invaders} [private-bucket-name]" >&2
-  exit 1
-fi
-
-exercise=$1
-bucket=${2:-}
-script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-bucket_file="$script_dir/.private-bucket"
-region=${OCI_CLI_REGION:-${OCI_REGION:-${OCI_CLI_PROFILE:-}}}
-: "${region:?Set OCI_CLI_REGION to your Object Storage region or run this script in Cloud Shell}"
-
-site="$script_dir/$exercise/site"
-if [[ "$exercise" == hello ]]; then
-  site="$script_dir/hello"
-fi
-
-if [[ ! -s "$site/index.html" ]]; then
-  echo "Generate the $exercise index.html file before publishing." >&2
-  exit 1
-fi
-
-if [[ -z "$bucket" && -s "$bucket_file" ]]; then
-  bucket=$(<"$bucket_file")
-fi
-
-deployment="$(date -u +%Y%m%d%H%M%S)-$RANDOM"
-if [[ -z "$bucket" ]]; then
-  if [[ "$exercise" != hello ]]; then
-    echo "Publish Hello World first or pass the name of an existing private bucket." >&2
-    exit 1
-  fi
-
-  IFS= read -r -p 'OCI compartment OCID: ' compartment
-  : "${compartment:?Enter the compartment OCID from Lab 1}"
-  bucket="oci-vibe-codex-hello-$deployment"
-  oci os bucket create --region "$region" --compartment-id "$compartment" \
-    --name "$bucket" --public-access-type NoPublicAccess >/dev/null
-
-  # Save the bucket as soon as creation succeeds so a retry can reuse it.
-  temp_bucket_file=$(mktemp "$bucket_file.XXXXXX")
-  trap 'rm -f -- "$temp_bucket_file"' EXIT
-  printf '%s\n' "$bucket" >"$temp_bucket_file"
-  mv -f -- "$temp_bucket_file" "$bucket_file"
-fi
-
-bucket_access=$(oci os bucket get --region "$region" --bucket-name "$bucket" \
-  --query 'data."public-access-type"' --raw-output)
-if [[ "$bucket_access" != NoPublicAccess ]]; then
-  echo "Choose a private Object Storage bucket." >&2
-  exit 1
-fi
-
-prefix="$exercise/$deployment/"
-object_name="${prefix}index.html"
-if ! expires=$(date -u -d '+1 hour' '+%Y-%m-%dT%H:%M:%SZ' 2>/dev/null); then
-  expires=$(date -u -v+1H '+%Y-%m-%dT%H:%M:%SZ')
-fi
-
-if [[ "$exercise" == hello ]]; then
-  oci os object put --region "$region" --bucket-name "$bucket" \
-    --name "$object_name" --file "$site/index.html" \
-    --content-type 'text/html; charset=utf-8' --content-disposition inline \
-    --no-overwrite >/dev/null
-
-  access_uri=$(oci os preauth-request create --region "$region" --bucket-name "$bucket" \
-    --name "$exercise-$deployment" --access-type ObjectRead --object-name "$object_name" \
-    --time-expires "$expires" --query 'data."access-uri"' --raw-output)
-else
-  upload_output=$(oci os object bulk-upload --region "$region" --bucket-name "$bucket" \
-    --src-dir "$site" --prefix "$prefix" --no-overwrite --no-follow-symlinks \
-    --exclude '.*' --exclude '*/.*' --content-type auto --verify-checksum \
-    --query 'length("upload-failures")' --raw-output)
-  upload_failures=${upload_output##*$'\n'}
-  if [[ "$upload_failures" != 0 ]]; then
-    echo "Could not verify the upload for $exercise. The access link was not created." >&2
-    exit 1
-  fi
-
-  access_uri=$(oci os preauth-request create --region "$region" --bucket-name "$bucket" \
-    --name "$exercise-$deployment" --access-type AnyObjectRead --object-name "$prefix" \
-    --bucket-listing-action Deny --time-expires "$expires" \
-    --query 'data."access-uri"' --raw-output)
-  if [[ "$access_uri" != /p/*/o/ ]]; then
-    echo "OCI did not return the expected access URI for $exercise." >&2
-    exit 1
-  fi
-  access_uri+="$object_name"
-fi
-
-if [[ "$access_uri" != /p/*/o/"$object_name" ]]; then
-  echo "OCI did not return the expected address for $object_name." >&2
-  exit 1
-fi
-
-printf 'Private bucket: %s\nLink expires at %s\n' "$bucket" "$expires" >&2
-printf 'https://objectstorage.%s.oraclecloud.com%s\n' "$region" "$access_uri"
-```
+If Codex asks for permission, check that it is running `bucket_publish_private.sh` for the current exercise, then approve it. To open the result, exit Codex and use `cat` in Cloud Shell with the temporary file path Codex reports. Keep the link out of the conversation and shared notes.
 
 ## Task 7: More models
 
@@ -292,6 +194,16 @@ cd ~/oci-vibe-codex
 ./start_codex.sh logout
 </copy>
 ````
+
+## Known issues
+
+If Codex cannot access the OCI CLI or you cannot approve the publisher in Codex, exit Codex and return to `~/oci-vibe-codex`. In Cloud Shell, run the command for your exercise. Use the same Object Storage region for all three exercises.
+
+```bash
+./bucket_publish_private.sh hello
+./bucket_publish_private.sh space-invaders
+./bucket_publish_private.sh mobile
+```
 
 **Please proceed to the [next lab](#next).**
 

@@ -51,26 +51,20 @@ Use an existing compartment for the lab or create one.
 
 Use the compartment OCID when Lab 2 asks where to publish.
 
-If you use OpenAI, complete **Task 3** for organizational access or **Task 4** for your own account. Then continue to **Task 5**. If your instructor supplies credentials for OCI Generative AI or a compatible gateway, go directly to **Task 5**.
+## Task 3: Get an API Key 
 
-## Task 3: Get an API Key Through Your Organization
+If you use OpenAI, complete **Choice 1** for organizational access or **Choice 2** for your own account. If your instructor supplies credentials, skip this task.
 
+### Choice 1: Through Your Organization
 1. Sign in to the [OpenAI API Platform](https://platform.openai.com/) with your work account.
 2. Select your organization's API project for the lab. If you cannot see it, ask your OpenAI API administrator to add you. Confirm which model your project can use. [Managing OpenAI API projects](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform)
 3. Open [API Keys](https://platform.openai.com/api-keys), check that the correct project is selected, and choose **Create new secret key**. Give the key a name such as **OCI LiveLabs**.
 4. Copy the secret when it appears and save it in your organization's approved secret store. Continue to **Task 5**. [API key safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety)
 
-## Task 4: Get an API Key With Your Own Account
-
+### Choice 2: Create your OpenAI account
 1. [Sign up for a free OpenAI account](https://platform.openai.com/signup), or sign in with your existing ChatGPT account.
 2. Open [API billing](https://platform.openai.com/settings/organization/billing/overview) and check for available credits. API usage is billed separately from ChatGPT. Set up API billing before making requests if your project has no available credits. [OpenAI API billing](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform)
 3. Open [API Keys](https://platform.openai.com/api-keys), select your project, and choose **Create new secret key**. Complete phone verification if prompted. Copy the secret when it appears and save it in a password manager. [OpenAI API quickstart](https://developers.openai.com/api/docs/quickstart)
-
-## Task 5: Prepare to Use the Key in Lab 2
-
-1. Have your provider’s API key and OCI compartment OCID ready. Keep the key in secure storage until the setup script prompts for it.
-2. In Lab 2, run `./setup_codex.sh` and follow the prompts for your provider. The default configuration uses the OpenAI API. For a compatible gateway, use the base URL, key, and model ID from your instructor.
-3. For OCI Generative AI, have the base URL for your project region, model ID, OCI Generative AI API key, and **project OCID** ready. Lab 2 checks that the regions match before asking for your API key. Use the separate OCI **compartment OCID** when you publish to Object Storage. [OCI Responses API](https://docs.oracle.com/en-us/iaas/Content/generative-ai/responses-api.htm)
 
 **Please proceed to the [next lab](#next).**
 

@@ -16,11 +16,11 @@ Estimated Workshop Time: 90 minutes
 - Plan, build, and test an arcade game and a mobile restaurant ordering app.
 - Use the `$deploy` skill to publish all three exercises with time-limited, read-only links.
 
+![Architecture](images/codex-install.png)
+
 ### Lab 1: Set Up Codex in OCI Cloud Shell
 
-Install Codex CLI, prepare an Object Storage compartment, and get credentials for your model provider. The default configuration uses the OpenAI API. You can also use an instructor-provided compatible gateway or an OCI Generative AI project that supports the Responses API.
-
-![OCI Cloud Shell with Public Network access](images/cloud-shell-public-network.png)
+Install Codex CLI, prepare an Object Storage compartment, and get credentials for your model provider. The default configuration uses the OpenAI API. 
 
 ### Lab 2: Build and Publish with Codex in OCI Cloud Shell
 

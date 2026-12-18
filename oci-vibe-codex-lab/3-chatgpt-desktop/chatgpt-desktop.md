@@ -66,7 +66,7 @@ Estimated time: 30 min
 2. Review the plan and answer any questions. When ready, approve it and ask Codex to build the app. Review the generated files.
 3. Open `mobile/site/index.html` in your browser and narrow the window to check the mobile layout. Verify that the menu is usable and the confirmation screen is hidden. Add two items, change a quantity, and remove an item. Verify that the total updates and that the confirmation screen stays hidden during review. Submit the simulated order and check that the confirmation appears. Start a new order and verify that the confirmation disappears and the cart is empty.
 
-    ![Mobile restaurant ordering app showing the menu and order total](../2-hello-game/images/codex-restaurant.jpg)
+    ![Mobile restaurant ordering app showing the menu and order total](../2-hello-game/images/codex-restaurant.png)
 
     [Open the restaurant ordering example in your browser](../2-hello-game/files/examples/mobile/index.html). The example simulates an order and does not send it to a restaurant.
 
