@@ -49,7 +49,7 @@ Complete Lab 1. Have Codex CLI available in OCI Cloud Shell, along with your pro
 
     The key stays hidden when you paste it. Codex stores the credential in your Cloud Shell home directory under `~/.codex-oci-lab`. The lab files and browser examples require no embedded key. Confirm that Codex shows **API key configured**. Run `./setup_codex.sh` again from the lab folder if you need to change the URL, model, or key.
 
-    ![Codex login status in Cloud Shell](images/codex-api-key-configured.jpg)
+    ![Codex login status in Cloud Shell](images/codex-api-key-configured.png)
 
 ## Task 2: Hello World
 
@@ -68,7 +68,7 @@ Complete Lab 1. Have Codex CLI available in OCI Cloud Shell, along with your pro
 
     > Create an `index.html` in the current directory. Make a responsive page with the heading “Hello from OCI Cloud Shell!” and a button labeled “Change greeting” that changes the greeting when clicked. Keep everything in one file using HTML, CSS, and JavaScript.
 
-    ![Interactive Codex CLI in Cloud Shell showing the Hello World prompt and Codex response](images/codex-cli-hello.jpg)
+    ![Interactive Codex CLI in Cloud Shell showing the Hello World prompt and Codex response](images/codex-cli-hello.png)
 
 4. Review `hello/index.html`. Type **`$deploy`** in Codex to publish. On the first publish, give Codex the compartment OCID from Lab 1. The skill creates and saves a private bucket for the other exercises. See Task 6 for how to approve the publisher and open the one-hour, read-only link.
 
