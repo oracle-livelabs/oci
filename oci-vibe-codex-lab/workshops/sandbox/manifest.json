@@ -1,0 +1,28 @@
+{
+    "workshoptitle": "Vibe Code with Codex on OCI",
+    "help": "livelabs-help-oci_us@oracle.com",
+	"tutorials": [
+        {
+            "title": "Introduction",
+            "filename": "./../../0-intro/intro.md"
+        },
+        {
+            "title": "Lab 1: Set Up Codex in OCI Cloud Shell",
+            "filename": "./../../1-install/install_sandbox.md"
+        },
+        {
+            "title": "Lab 2: Build and Publish with Codex in OCI Cloud Shell",
+            "filename": "./../../2-hello-game/hello-game.md"
+        },
+        {
+            "title": "Lab 3: Build with Codex in ChatGPT Desktop",
+            "filename": "./../../3-chatgpt-desktop/chatgpt-desktop.md"
+        },
+        {
+            "title": "Need Help",
+            "filename": "https://livelabs.oracle.com/cdn/common/labs/need-help/need-help-freetier.md"
+        }
+    ]
+}
+
+
