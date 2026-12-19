@@ -1,0 +1,7 @@
+Based on the output from {{$context.$nodes.GET_INVOICES.$output}}, extract a list of invoices with columns Invoice#, Business Unit Name, Supplier, Purchase Order Number, Invoice Amount, Approval Status and Invoice Date in the format of YYYY-MM-DD.
+
+Set riskLevel to "" for each Invoice
+
+Set matchedPO to "No PO" for each invoice if Purchase Order Number is null or is blank
+
+Set matchedPO to Purchase Order Number if Purchase Order Number is not null or is not blank

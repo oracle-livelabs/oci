@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "invoices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "invoice#": {
+            "type": "string"
+          },
+          "businessUnitName": {
+            "type": "string"
+          },
+          "supplier": {
+            "type": "string"
+          },
+          "purchaseOrderNumber": {
+            "type": "string"
+          },
+          "invoiceAmount": {
+            "type": "string"
+          },
+          "approvalStatus": {
+            "type": "string"
+          },
+          "invoicedDate": {
+            "type": "string"
+          },
+          "riskLevel": {
+            "type": "string"
+          },
+          "matchedPO": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "invoice#",
+          "businessUnitName",
+          "supplier",
+          "purchaseOrderNumber",
+          "invoiceAmount",
+          "approvalStatus",
+          "invoiceDate",
+          "riskLevel",
+          "matchedPO"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "invoices"
+  ],
+  "additionalProperties": false
+}

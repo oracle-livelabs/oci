@@ -375,7 +375,7 @@ Add email node and connect to Benefits Policy Advisor. Input for the email node 
 37. The Agent wants to create your FMLA absence requests, but requires additional information.  In this case, the date range of the leave.
 
     > (1) Note that the agent has asked for start and end dates for your requested FMLA leave<br>
-    > (2) Type **Start Date of 11/2/26 and end date of 11/4/26** in the **Ask me anything** box on the bottom left and press the **Enter** key.  Feel free to select other dates for your start and end dates
+    > (2) Type **Start Date of 12/22/26 and end date of 12/23/26** in the **Ask me anything** box on the bottom left and press the **Enter** key.  Feel free to select other dates for your start and end dates
 
     ![Provide Dates](images/workflow-agent-hcm-image37.jpg)
 
