@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!--VERSION VERIFICATION - Do not change
+    version 26.4
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hello from OCI Cloud Shell!</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background: #f3f5f8;
+        color: #17243b;
+        font-family: system-ui, sans-serif;
+      }
+
+      main {
+        width: 100%;
+        max-width: 42rem;
+        padding: clamp(1.5rem, 6vw, 4rem);
+        border-top: 5px solid #b33424;
+        border-radius: 1rem;
+        background: #fff;
+        box-shadow: 0 1rem 3rem #17243b12;
+        text-align: center;
+      }
+
+      h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.8rem, 5vw, 3rem);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+
+      p {
+        margin: 0 0 2rem;
+        color: #536079;
+        line-height: 1.6;
+      }
+
+      button {
+        max-width: 100%;
+        min-height: 48px;
+        padding: 0.85rem 1.5rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: #b33424;
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #91291c;
+      }
+
+      button:focus-visible {
+        outline: 3px solid #17243b;
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="greeting" aria-live="polite">Hello from OCI Cloud Shell!</h1>
+      <p>Your next cloud adventure starts here. Try a new greeting!</p>
+      <button id="change-greeting" type="button">Change greeting</button>
+    </main>
+    <script>
+      const greeting = document.getElementById('greeting');
+      const greetings = [
+        'Hello from OCI Cloud Shell!',
+        'Welcome to your cloud adventure!',
+        'Happy building in OCI Cloud Shell!'
+      ];
+      let greetingIndex = 0;
+
+      document.getElementById('change-greeting').addEventListener('click', () => {
+        greetingIndex = (greetingIndex + 1) % greetings.length;
+        greeting.textContent = greetings[greetingIndex];
+      });
+    </script>
+  </body>
+</html>
