@@ -1,0 +1,94 @@
+<!doctype html>
+<!--VERSION VERIFICATION - Do not change
+    version 26.4
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#244d39">
+    <meta name="description" content="Explore the Olive & Ember menu and build a simulated restaurant order.">
+    <title>Olive & Ember — Order at your table</title>
+    <link rel="stylesheet" href="assets/styles.css">
+    <script src="assets/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to menu</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Olive and Ember home"><span class="brand-mark" aria-hidden="true">o&e</span><span>olive & ember<span class="brand-caption">SEASONAL KITCHEN</span></span></a>
+      <span class="header-note"><span class="status-dot"></span> Made fresh. Served with love.</span>
+    </header>
+
+    <main id="main">
+      <section id="menu-view" aria-labelledby="menu-heading">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">A LITTLE LOCAL. A LOT OF FLAVOR.</p>
+            <h1 id="menu-heading" tabindex="-1">Good food.<br>Great company.</h1>
+            <p>Settle in. Find your favorites. We’ll take it from here.</p>
+            <div class="hero-tags"><span>Seasonal ingredients</span><span>Made to order</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-label">FRESH FROM<br>OUR KITCHEN <span>↘</span></div>
+            <div class="plate"><div class="salad"><i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b><em></em><em></em><em></em></div></div>
+            <span class="art-caption">simple ingredients, thoughtfully prepared</span>
+          </div>
+        </div>
+
+        <div class="ordering-layout">
+          <div class="menu-column">
+            <div class="section-heading"><div><p class="eyebrow">FIND YOUR NEXT FAVORITE</p><h2>Our menu</h2></div><span class="muted">A little something for everyone</span></div>
+            <nav id="categories" class="categories" aria-label="Menu categories"></nav>
+            <div id="menu-items" class="menu-items"></div>
+          </div>
+          <aside id="cart" class="cart-panel" aria-labelledby="cart-heading">
+            <div class="cart-header"><h2 id="cart-heading">Your order</h2><span id="cart-count" class="count-badge">0</span></div>
+            <p class="muted cart-subtitle">Good things are on the way.</p>
+            <div id="cart-items"></div>
+            <div class="cart-footer">
+              <div class="total-row"><span>Total</span><strong id="cart-total">$0.00</strong></div>
+              <p class="price-note">USD · Prices include applicable tax. No added fees.</p>
+              <button id="review-button" class="button primary" disabled>Review order <span aria-hidden="true">→</span></button>
+              <p class="demo-note">Just a taste: this is a demo. No real orders or payments.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="review-view" class="checkout-view" aria-labelledby="review-heading" hidden>
+        <button id="back-button" class="back-button">← Back to menu & edit order</button>
+        <p class="eyebrow">ONE LAST LOOK</p>
+        <h1 id="review-heading" tabindex="-1">Looking delicious.</h1>
+        <p class="intro">Check your order before you make it official. Well, demo-official.</p>
+        <div class="receipt">
+          <div class="receipt-heading"><h2>Order summary</h2><span id="review-count" class="muted"></span></div>
+          <div id="review-items"></div>
+          <div class="total-row"><span>Total</span><strong id="review-total"></strong></div>
+          <p class="price-note">USD · Prices include applicable tax. No added fees.</p>
+        </div>
+        <div class="notice"><strong>A delicious dry run.</strong> This order stays in your browser. Nothing is sent to a restaurant, and you won’t be charged.</div>
+        <button id="confirm-button" class="button primary">Place simulated order <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section id="confirmation-view" class="checkout-view confirmation" aria-labelledby="confirmation-heading" hidden>
+        <div class="success-mark" aria-hidden="true">✓</div>
+        <p class="eyebrow">ALL SET!</p>
+        <h1 id="confirmation-heading" tabindex="-1">Great taste, by the way.</h1>
+        <p class="intro">Your simulated order is confirmed.</p>
+        <p class="confirmation-reference">Demo order <strong id="order-reference"></strong></p>
+        <div class="receipt">
+          <div class="receipt-heading"><h2>Your order</h2><span class="confirmed-label">Confirmed · Demo</span></div>
+          <div id="confirmation-items"></div>
+          <div class="total-row"><span>Total</span><strong id="confirmation-total"></strong></div>
+        </div>
+        <div class="notice">No order was sent, no food is being prepared, and no payment was taken. Thanks for trying our kitchen demo.</div>
+        <button id="new-order-button" class="button primary">Start a new order <span aria-hidden="true">↗</span></button>
+      </section>
+      <noscript><p class="notice">Please enable JavaScript to view the menu and build your simulated order.</p></noscript>
+    </main>
+
+    <footer class="site-footer"><span class="footer-brand">olive & ember</span><span>Good food brings us together.</span><span>Browser-only ordering demo</span></footer>
+    <div id="mobile-summary" class="mobile-summary" hidden><span><strong id="mobile-total">$0.00</strong><small id="mobile-count">0 items</small></span><button id="mobile-cart-button" class="button primary">View order <span aria-hidden="true">↑</span></button></div>
+    <p id="announcements" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+  </body>
+</html>
