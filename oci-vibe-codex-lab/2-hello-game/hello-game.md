@@ -153,7 +153,8 @@ A Codex skill is a reusable set of instructions for a specific task. Its `SKILL.
 
 Each exercise includes the same skill at `.agents/skills/deploy/SKILL.md`. Start Codex from the exercise folder and type `$deploy` to invoke it. The skill tells Codex when to ask for the compartment OCID, how to call the supplied publisher, and where to save the private link.
 
-<pre><code>---
+```
+---
 name: deploy
 description: Publish the current Hello World, Orbital Defense, or mobile app exercise to private OCI Object Storage and create a time-limited, read-only link.
 ---
@@ -164,18 +165,20 @@ description: Publish the current Hello World, Orbital Defense, or mobile app exe
 2. For the first Hello World publish, if there is no saved bucket or explicitly supplied bucket, ask for the compartment OCID from Lab 1. Set &#96;compartment_ocid&#96; to that value as a quoted shell variable in the same command that runs the publisher. Later publishes use the saved bucket. If the learner specifies a different private bucket, append its quoted name as the second argument to the publisher.
 3. Request approval for the publisher with OCI network access before running it. In Codex CLI, use &#96;sandbox_permissions: "require_escalated"&#96; for the publisher command below when the tool supports it. Ask only to run this command for the current exercise. The sandbox can block OCI network access with &#96;[Errno 1] Operation not permitted&#96;. If a sandboxed attempt hits that error before reaching OCI, request approval to retry the same command with network access. If approval is denied or unavailable, stop and point the learner to the lab’s Known issues section. Pass the compartment OCID on standard input and print the publisher’s URL only after it succeeds.
 
-   &#96;&#96;&#96;bash
-   set -euo pipefail
-   lab_root=$(cd .. &amp;&amp; pwd)
-   exercise=$(basename "$PWD")
-   link=$(printf '%s\n' "${compartment_ocid:-}" |
-     "$lab_root/bucket_publish_private.sh" "$exercise")
-   printf '%s\n' "$link"
-   &#96;&#96;&#96;
+&#96;&#96;&#96;bash
+set -euo pipefail
+lab_root=$(cd .. &amp;&amp; pwd)
+exercise=$(basename "$PWD")
+link=$(printf '%s\n' "${compartment_ocid:-}" |
+    "$lab_root/bucket_publish_private.sh" "$exercise")
+printf '%s\n' "$link"
+&#96;&#96;&#96;
 
 4. On success, show the bare URL on its own line in the final Codex response so the Cloud Shell terminal can detect it. Copy it exactly as printed. Do not wrap it in Markdown link syntax, brackets, angle brackets, or backticks, and do not put punctuation after it. Report the expiry on a separate line if the publisher provides it. On failure, report the publisher's error.</code></pre>
 
 Codex asks for approval to run the publisher with OCI network access. Check that the command runs `bucket_publish_private.sh` for the current exercise, then approve it. Open the URL shown on its own line in Codex’s success message. The link gives anyone who has it read access to the exercise until it expires.
+```
+
 
 ## Task 7: More models
 
