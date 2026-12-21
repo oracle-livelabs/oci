@@ -1,10 +1,14 @@
-# Lab 3A: Build the Sample Application
+# Lab 3B: Build the Sample Application (Optional)
 
 ## Introduction
 
 In this lab, you extract, configure, and run Seer Construction Intelligence on your own computer. The Gradio app uses OCI Enterprise AI Responses, the unstructured vector store for specification search, the semantic store for NL2SQL, and ADB MCP Server for governed project and supplier retrieval.
 
 Estimated Time: 30 minutes
+
+**This is an optional lab recommended after the instructor-led event.** During the live event, use **Lab 3A: Launch** for the streamlined experience and continue with Labs 4 through 6; you do not need this Build lab to complete them. For later code-level exploration, download the full sample application source from **Sample App PAR** (also called **Configured sample app PAR**) in your LiveLabs **Environment Details** before your reservation expires.
+
+You can inspect the downloaded source at any time, but running the app against OCI requires an active reservation or your own configured OCI environment. The generated `.env` and PAR belong to the reservation; downloading the source does not keep those resources or credentials active. Self-paced developers can choose this path instead of Launch, then complete the Build instructions in Labs 4 and 5. Build uses an OCI API signing key on your computer; it does not use a GenAI service API key or an OCIR auth token.
 
 **File structure used throughout the lab.**
 
@@ -72,7 +76,7 @@ Before starting this lab:
 
 ## Task 2: Download and extract the configured sample application
 
-1. Copy the **Configured sample app PAR** from the Sandbox Resource List and open it in a new browser tab. Save the download as `sample-app.zip`.
+1. Copy **Configured sample app PAR** (shown as **Sample App PAR** in some LiveLabs resource lists) and open it in a new browser tab. Save the download as `sample-app.zip`. Use your current reservation's link, not the Launch helper PAR or a ZIP from an earlier reservation.
 
     The archive already contains a generated `.env` file with the compartment, region, Autonomous AI Database, Construction Engineering Vault secret, and application defaults from your sandbox.
 
@@ -86,7 +90,7 @@ Before starting this lab:
     - Type terminal
     - Press Return.
 
-    > **Note:** The sample application contains a hidden file called `.env.example`. By default, this file cannot be seen in Finder. In order to see hidden files, use the following keyboard shortcut while in Finder: Shift + CMD + Period (the '.' character). This will also be helpful later when we interact with the `~/.oci` folder which is also hidden.
+    > **Note:** The configured sample application contains a hidden `.env` file. Do not replace it with `.env.example`. In Finder, use Shift + CMD + Period (the '.' character) to see hidden files. This also reveals the `~/.oci` folder used later.
 
     On Windows:
 
@@ -138,7 +142,7 @@ Before starting this lab:
 
     ![PowerShell unzip the sample app](./images/windows-powershell-unzip-sample-app.png)
 
-1. Confirm that the extraction created the `sample-app` directory.
+1. Confirm that the extraction created the `sample-app` directory. If you chose a short Windows location such as `C:\labs`, extract or move the `sample-app` directory there now; substitute that location for Downloads in later app commands. Keep the home-directory `.oci` location unchanged.
 
     On Mac:
 
@@ -331,9 +335,29 @@ Before starting this lab:
 
 ## Task 4: Complete the app environment file
 
-1. Change into the extracted `sample-app` directory and open the generated `.env` file.
+1. Return to the extracted `sample-app` directory (Task 3 left the terminal in your home directory), then open the generated `.env` file. With the default download location:
 
-2. Add only the three resources that you created in Labs 1 and 2.
+    On Mac:
+
+    ```bash
+    <copy>
+    cd ~/Downloads/sample-app
+    nano .env
+    </copy>
+    ```
+
+    On Windows PowerShell:
+
+    ```powershell
+    <copy>
+    cd $HOME\Downloads\sample-app
+    notepad .env
+    </copy>
+    ```
+
+    If you used `C:\labs\sample-app` or another extraction folder, change to that folder instead. In your editor, keep the filename exactly `.env`, not `.env.txt`.
+
+2. Add only the three resources that you created in Labs 1 and 2. The Lab 1 helper printed the first two `.env` assignments after verifying ingestion; use those values and the semantic store OCID from Lab 2. Replace only the matching blank entries in the generated `.env`, not the entire file.
 
     ```text
     OCI_GENAI_PROJECT_OCID=<Project OCID>
@@ -449,10 +473,10 @@ Before starting this lab:
 3. If the app says it does not have enough information, verify:
 
     - The `OCI_GENAI_VECTOR_STORE_IDS` variable value in `.env`
-    - Data sync job status
+    - The Lab 1 helper's `--status` result and the completed PDF in the store's **Files** tab
     - Vector store file count
 
-4. Notice the steps the application took to generate the response as described in the terminal. Also, notice the model used to process the request.
+4. Notice the steps the application took to generate the response as described in the terminal. After completion, review the metrics strip below the conversation: selected model, app response time, reported input/output tokens, and Responses API call count. Tokens include Responses API follow-up calls for this submission; separate NL2SQL and guardrail usage is not included. **Unavailable** means usage was not fully reported, not zero. Lab 4 uses these metrics for comparison.
 
 
 ## Task 8: Test governed construction-data retrieval
@@ -483,23 +507,25 @@ Your exact answer can vary by model. Success means the answer is scoped to proje
 
 ## Task 9: Test an image prompt
 
-1. Attach a construction drawing, inspection image, or specification screenshot that does not contain confidential information.
+1. Download the [synthetic structural-steel delivery image][synthetic-steel-image] provided for this workshop. Save the PNG to your computer. This is the same image you will reuse in Lab 4; you do not need to supply your own image.
 
-1. In the chat input, attach the downloaded image and add the following prompt:
+1. Select **Reset conversation**, use the paperclip in the chat input to attach the downloaded PNG, and wait until its attachment preview appears. Add the following prompt:
 
     ```text
     <copy>
-    Summarize the visible construction or engineering details in five bullets. Separate observations from assumptions.
+    For project AUS-BANK-01, describe only what is visibly shown in this synthetic construction image: the structural-steel members, their staging, and the project placard. Separate observations from assumptions. Do not query the database, infer certification or inspection approval, or treat the image as inspection evidence.
     </copy>
     ```
 
 
-1. Confirm that the app responds using the image contents.
+1. Confirm that the answer describes the visible steel, staging, and project placard, and separates observations from assumptions. A supplier database answer alone does not demonstrate image analysis. The image is synthetic, not inspection evidence; it cannot establish structural safety or approval. Keep the downloaded PNG for the baseline and routing comparison in Lab 4.
+
+[synthetic-steel-image]: ../8-model-optimization/images/austin-steel-delivery-synthetic-consteng.png
 
 At this stage, Seer Construction Intelligence can retrieve specification evidence, query governed construction Gold views through the Semantic Store and ADB MCP, analyze an image prompt, and call models managed by OCI Enterprise AI.
 We've also observed that the same LLM is being used to serve all requests. We are going to change that in the next lab.
 
-You may now **proceed to the next lab**.
+You may now **proceed directly to Lab 4: Model Optimization** and follow its Build subsection. Lab 3A is the alternative Launch path, not an additional prerequisite. If you completed the instructor-led event using Launch, you can now repeat Labs 4 and 5 using code changes in this local Build app. Keep the local app and its terminal running.
 
 ## Learn More
 
@@ -510,4 +536,4 @@ You may now **proceed to the next lab**.
 
 - **Author** — Julien Lehmann - Product Marketing Manager, Yanir Shahak - Senior Principal Software Engineer
 - **Contributors** — Oracle LiveLabs Platform Team
-- **Last Updated By/Date** — Eli Schilling, October 2026
+- **Last Updated By/Date** — Eli Schilling, November 2026

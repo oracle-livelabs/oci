@@ -1,5 +1,5 @@
 {
-    "workshoptitle": "The Economics of AI: Model Routing for Construction Engineering",
+    "workshoptitle": "Optimize AI Workloads with Intelligent Model Selection",
     "help": "livelabs-help-oci_us@oracle.com",
     "tutorials": [
         {
@@ -8,7 +8,7 @@
         },
         {
             "title": "Get Started",
-            "filename": "https://oracle-livelabs.github.io/common/labs/cloud-login/cloud-login-livelabs2.md"
+            "filename": "https://livelabs.oracle.com/cdn/common/labs/cloud-login/cloud-login-livelabs2.md"
         },
         {
             "title": "Lab 1: Unstructured RAG",
@@ -19,12 +19,12 @@
             "filename": "../../6-semantic-store/semantic-store-sandbox-consteng.md"
         },
         {
-            "title": "Lab 3A: Build the Sample Application",
-            "filename": "../../7-sample-application/sample-application-sandbox-consteng.md"
+            "title": "Lab 3A: Launch the Sample Application",
+            "filename": "../../7-sample-application/sample-application-launch-sandbox-consteng.md"
         },
         {
-            "title": "Lab 3B: Launch the Sample Application",
-            "filename": "../../7-sample-application/sample-application-launch-sandbox-consteng.md"
+            "title": "Lab 3B: Build the Sample Application (Optional)",
+            "filename": "../../7-sample-application/sample-application-sandbox-consteng.md"
         },
         {
             "title": "Lab 4: Model Optimization",
@@ -40,7 +40,7 @@
         },
         {
             "title": "Need Help?",
-            "filename": "https://oracle-livelabs.github.io/common/labs/need-help/need-help-livelabs.md"
+            "filename": "https://livelabs.oracle.com/cdn/common/labs/need-help/need-help-livelabs.md"
         }
     ]
 }
